@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#4A3540">
+  <!--
+    MOLDE DA PÁGINA. Não edite o index.html da raiz: ele é gerado a partir deste arquivo.
+    Valores ({{...}}) vêm do site.config.json. Depois de mudar, rode: npm run build
+  -->
+  <title>250 Vestidos de Crochê em Videoaula + Método de Venda | Karla Braga</title>
+  <meta name="description" content="250 vestidos de crochê em videoaula, do primeiro ponto ao acabamento, e o método completo para cobrar e divulgar cada um. Acesso imediato via PIX. Garantia de 7 dias.">
+  <link rel="icon" href="assets/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <!-- TODO: trocar URL_SITE no site.config.json pelo domínio final (canonical, og:url e og:image). -->
+  <link rel="canonical" href="https://cursodecroche.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="250 vestidos de crochê em videoaula + método de venda">
+  <meta property="og:description" content="Aprenda os vestidos que a cliente procura, do início ao fim em vídeo, e saiba quanto cobrar e o que postar pra vender. Com Karla Braga.">
+  <meta property="og:url" content="https://cursodecroche.vercel.app/">
+  <!-- TODO: gerar uma og-image nova (1200x630) com a arte de vestidos; a atual é da oferta antiga. -->
+  <meta property="og:image" content="https://cursodecroche.vercel.app/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" as="image" href="assets/images/hero-aparelhos-640.webp" imagesrcset="assets/images/hero-aparelhos-640.webp 640w, assets/images/hero-aparelhos.webp 930w" imagesizes="(max-width: 767px) 92vw, 760px" fetchpriority="high">
+
+  <link rel="preload" href="assets/fonts/dm-serif-display-400-italic.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="assets/fonts/nunito-sans-var.woff2" as="font" type="font/woff2" crossorigin="">
+
+  <style>
+    /* Fontes hospedadas no próprio site (sem bloqueio de renderização, cache longo) */
+    @font-face { font-family: 'DM Serif Display'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/dm-serif-display-400.woff2) format('woff2'); }
+    @font-face { font-family: 'DM Serif Display'; font-style: italic; font-weight: 400; font-display: swap; src: url(assets/fonts/dm-serif-display-400-italic.woff2) format('woff2'); }
+    @font-face { font-family: 'Nunito Sans'; font-style: normal; font-weight: 200 1000; font-display: swap; src: url(assets/fonts/nunito-sans-var.woff2) format('woff2'); }
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-main:       #FBF7F2;
+      --bg-secondary:  #F3EADF;
+      --primary:       #8E2B4A;
+      --primary-dark:  #5E1A30;
+      --accent-light:  #F6E9EC;
+      --gold:          #C9A25A;
+      --trust-green:   #2E7D5B;
+      --text-main:     #2A1F24;
+      --text-muted:    #6E5F63;
+      --border:        #E6DACE;
+      --dark-bg:       #2A1F24;
+      --shadow:        rgba(142, 43, 74, 0.14);
+      --font-display:  'DM Serif Display', Georgia, serif;
+      --font-body:     'Nunito Sans', system-ui, sans-serif;
+      --radius-sm:     10px;
+      --radius-md:     14px;
+      --radius-lg:     22px;
+      --wrap:          1080px;
+      --gutter:        20px;
+    }
+
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-main);
+      color: var(--text-main);
+      overflow-x: hidden;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, video { max-width: 100%; }
+
+    .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
+    .wrap-narrow { max-width: 760px; margin: 0 auto; }
+    section { position: relative; }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes shimmer { 0% { transform: translateX(-100%) skewX(-15deg); } 100% { transform: translateX(250%) skewX(-15deg); } }
+    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    @keyframes pulse-ring {
+      0%   { box-shadow: 0 0 0 0 rgba(142, 43, 74, 0.45); }
+      70%  { box-shadow: 0 0 0 12px rgba(142, 43, 74, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(142, 43, 74, 0); }
+    }
+    @keyframes scroll-infinite { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ===== TYPE HELPERS ===== */
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--primary); font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .eyebrow::before, .eyebrow::after { content: ''; width: 22px; height: 1.5px; background: currentColor; opacity: .5; }
+    .section-title {
+      font-family: var(--font-display); font-weight: 800; color: var(--text-main);
+      font-size: clamp(27px, 6.4vw, 42px); line-height: 1.12; letter-spacing: -.01em; margin-bottom: 12px;
+    }
+    .section-title em { font-style: italic; color: var(--primary); }
+    .section-sub { font-size: 16px; color: var(--text-muted); max-width: 620px; margin: 0 auto; }
+    .center { text-align: center; }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: block; width: 100%; padding: 18px 24px; border: none; border-radius: var(--radius-md);
+      font-family: var(--font-body); font-weight: 800; font-size: 16px; cursor: pointer; text-decoration: none; text-align: center;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease; position: relative; overflow: hidden;
+    }
+    .btn:active { transform: scale(.97); }
+    .btn-primary { background: linear-gradient(180deg, #A33A5C, var(--primary)); color: #fff; box-shadow: 0 8px 22px var(--shadow); animation: pulse-ring 2.8s ease infinite; }
+    .btn-primary::after { content: ''; position: absolute; top: 0; left: 0; width: 45%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.3), transparent); animation: shimmer 2.4s ease infinite; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { background: transparent; color: var(--primary); border: 1.5px solid var(--primary); font-size: 14px; }
+    .btn-secondary:hover { background: rgba(142,43,74,.06); }
+
+    /* ===== 1. URGENCY BAR ===== */
+    .urgency-bar { position: sticky; top: 0; z-index: 100; background: var(--primary-dark); overflow: hidden; height: 36px; display: flex; align-items: center; }
+    .urgency-track { display: flex; white-space: nowrap; animation: marquee 22s linear infinite; will-change: transform; }
+    .urgency-track span { color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .03em; padding: 0 40px; }
+
+    /* ===== 2. HERO ===== */
+    .hero {
+      background:
+        radial-gradient(900px 420px at 85% -10%, rgba(217,162,91,.25), transparent 60%),
+        radial-gradient(700px 380px at -10% 20%, rgba(142,43,74,.12), transparent 60%),
+        var(--bg-main);
+      padding: 34px 0 44px; text-align: center; overflow: hidden;
+    }
+    .hero-grid { display: grid; gap: 24px; align-items: center; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--border); color: var(--primary-dark);
+      font-size: 12px; font-weight: 800; padding: 7px 14px; border-radius: 100px; margin-bottom: 18px; letter-spacing: .05em; text-transform: uppercase;
+      box-shadow: 0 4px 14px rgba(94,26,48,.08);
+    }
+    .hero-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: #e53935; box-shadow: 0 0 0 0 rgba(229,57,53,.6); animation: pulse-ring 2s infinite; }
+    .hero h1 { font-family: var(--font-display); font-size: clamp(32px, 8.6vw, 56px); font-weight: 900; line-height: 1.05; letter-spacing: -.02em; margin-bottom: 16px; }
+    .hero h1 em { font-style: italic; color: var(--primary); }
+    .hero-sub { font-size: 17px; color: var(--text-muted); line-height: 1.6; margin: 0 auto 22px; max-width: 520px; }
+    .hero-sub strong { color: var(--text-main); }
+    .hero-media { position: relative; }
+
+    .mosaic { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 520px; margin: 0 auto; padding-bottom: 22px; }
+    .mosaic figure { aspect-ratio: 3 / 4; border-radius: 18px; overflow: hidden; border: 4px solid #fff; box-shadow: 0 16px 34px rgba(58,38,46,.18); background: var(--bg-secondary); }
+    .mosaic figure:nth-child(3n+2) { transform: translateY(22px); }
+    .mosaic img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+    .mosaic-chip { position: absolute; background: #fff; color: var(--text-main); font-weight: 800; font-size: 12.5px; padding: 8px 14px; border-radius: 100px; box-shadow: 0 10px 24px rgba(58,38,46,.22); border: 1px solid var(--border); white-space: nowrap; }
+    .mosaic-chip.chip-a { top: 10px; left: -4px; color: var(--primary-dark); }
+    .mosaic-chip.chip-b { bottom: 0; right: -2px; background: var(--primary); color: #fff; border-color: var(--primary); font-size: 13px; }
+    .mosaic-chip.chip-b b { font-family: var(--font-display); font-size: 18px; margin-right: 2px; }
+    .hero-img { width: 100%; height: auto; display: block; border-radius: 22px; border: 6px solid #fff; box-shadow: 0 24px 50px rgba(58,38,46,.18); background: var(--bg-secondary); }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 22px 0; }
+    .stat { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 12px 6px; box-shadow: 0 6px 16px rgba(94,26,48,.06); }
+    .stat b { display: block; font-family: var(--font-display); font-size: 26px; line-height: 1; color: var(--primary); font-weight: 900; }
+    .stat span { display: block; font-size: 11.5px; color: var(--text-muted); font-weight: 600; margin-top: 4px; line-height: 1.2; }
+    .trust-inline { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-bottom: 22px; }
+    .trust-pill { display: inline-flex; align-items: center; gap: 4px; background: #EEF7F2; border: 1px solid #C5DFD0; color: var(--trust-green); font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 100px; }
+    .hero-cta-wrap { display: flex; flex-direction: column; gap: 10px; max-width: 460px; margin: 0 auto; }
+    .hero-btn-sub { font-size: 13px; color: var(--text-muted); }
+    .section-cta { margin-top: 32px; text-align: center; } /* botão de chamada no fim de uma seção, igual ao do topo */
+
+    /* ===== 3. PAIN ===== */
+    .section-pain { background: var(--dark-bg); color: #FBF7F2; padding: 56px 0; position: relative; overflow: hidden; }
+    .section-pain::before { content: ''; position: absolute; inset: 0; background: radial-gradient(600px 300px at 90% 0%, rgba(142,43,74,.28), transparent 65%); pointer-events: none; }
+    .section-pain .eyebrow { color: #D4AE5F; }
+    .section-pain .section-title { color: #FBF7F2; }
+    .section-pain .section-title em { color: #E8C7D0; }
+    .pain-lead { color: #DDD1D0; font-size: 16px; max-width: 640px; margin: 0 auto 28px; }
+    .pain-list { display: grid; gap: 12px; margin-bottom: 30px; }
+    .pain-item { display: flex; gap: 14px; align-items: flex-start; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.09); border-radius: 16px; padding: 16px; text-align: left; }
+    .pain-x { flex: 0 0 28px; height: 28px; border-radius: 50%; background: rgba(229,57,53,.18); color: #FF8A80; display: grid; place-items: center; font-weight: 800; font-size: 14px; }
+    .pain-item p { font-size: 15px; color: #F1E8E2; line-height: 1.5; }
+    .pain-item strong { color: #fff; }
+    .promise {
+      background: linear-gradient(135deg, #F6E9EC, #FDF6F1); color: var(--text-main); border-radius: 22px; padding: 26px 22px; text-align: center; position: relative;
+      border: 1px solid #E9D3D9; box-shadow: 0 18px 40px rgba(0,0,0,.35);
+    }
+    .promise-seal { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 24px; margin-bottom: 10px; box-shadow: 0 8px 20px var(--shadow); }
+    .promise h3 { font-family: var(--font-display); font-size: clamp(22px, 5.4vw, 30px); font-weight: 800; line-height: 1.15; margin-bottom: 10px; }
+    .promise h3 em { color: var(--primary); }
+    .promise p { font-size: 15px; color: #5A4A50; max-width: 600px; margin: 0 auto; }
+    .promise-check { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; }
+    .promise-check span { background: #fff; border: 1px solid var(--border); color: var(--primary-dark); font-weight: 700; font-size: 12.5px; padding: 7px 12px; border-radius: 100px; }
+
+    /* ===== 4. VIDEOAULAS ===== */
+    .section-video { background: var(--bg-secondary); padding: 56px 0; text-align: center; }
+    .video-tag { display: inline-flex; align-items: center; gap: 6px; background: var(--primary); color: #fff; font-size: 11px; font-weight: 800; padding: 6px 14px; border-radius: 100px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 16px; }
+    .section-video .section-sub { margin-bottom: 26px; }
+    .feature-trio { display: grid; gap: 10px; margin-bottom: 30px; text-align: left; }
+    .feature { display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; }
+    .feature i { font-style: normal; font-size: 22px; line-height: 1; margin-top: 2px; }
+    .feature b { display: block; font-size: 14.5px; margin-bottom: 2px; }
+    .feature span { font-size: 13.5px; color: var(--text-muted); line-height: 1.5; }
+    .video-cards { display: grid; gap: 16px; }
+    .video-card { background: #fff; border-radius: 18px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 14px 32px rgba(58,38,46,.10); text-align: left; }
+    .video-card video { width: 100%; height: auto; display: block; background: #000; }
+    .video-card-info { padding: 14px 16px 16px; }
+    .video-card-label { display: inline-block; background: var(--accent-light); color: var(--primary-dark); font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 6px; letter-spacing: .05em; text-transform: uppercase; margin-bottom: 7px; }
+    .video-card-title { font-size: 15px; font-weight: 700; line-height: 1.3; margin-bottom: 3px; }
+    .video-card-meta { font-size: 12.5px; color: var(--text-muted); }
+    .video-section-footer { margin-top: 24px; font-size: 15px; color: var(--primary-dark); font-weight: 700; }
+
+    /* ===== 5. CATEGORIES ===== */
+    .section-categories { background: var(--bg-main); padding: 58px 0 50px; text-align: center; overflow: hidden; width: 100%; }
+    .section-categories .section-header { margin-bottom: 30px; }
+    .cat-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 18px auto 0; max-width: 640px; }
+    .cat-chip { background: #fff; border: 1px solid var(--border); border-radius: 100px; padding: 8px 14px; font-size: 13px; font-weight: 700; color: var(--text-main); }
+    .cat-chip.is-new { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .cat-chip.is-bonus { background: linear-gradient(135deg, #EBD08F, var(--gold)); border-color: var(--gold); color: #4A3510; }
+    .carousel-category-label { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 800; color: var(--text-main); letter-spacing: .02em; padding: 0 var(--gutter); margin: 0 auto 10px; max-width: var(--wrap); text-align: left; }
+    .carousel-category-label .tag { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; padding: 3px 8px; border-radius: 100px; background: var(--primary); color: #fff; }
+    .carousel-category-label .tag.gold { background: linear-gradient(135deg, #EBD08F, var(--gold)); color: #4A3510; }
+    .carousel-wrapper { overflow: hidden; width: 100%; padding: 6px 0; margin-bottom: 28px; }
+    .carousel-track { display: flex; gap: 10px; width: max-content; animation: scroll-infinite 48s linear infinite; }
+    .carousel-track.reverse { animation-direction: reverse; animation-duration: 54s; }
+    .carousel-item { --w: 128px; min-width: var(--w); max-width: var(--w); aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden; flex-shrink: 0; position: relative; background: var(--bg-secondary); box-shadow: 0 6px 16px rgba(58,38,46,.12); }
+    .carousel-item img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+    .carousel-video-badge { position: absolute; top: 7px; right: 7px; background: rgba(28,20,16,.78); backdrop-filter: blur(4px); color: #fff; font-size: 9px; font-weight: 700; padding: 3px 8px; border-radius: 20px; pointer-events: none; }
+    .cat-final-card { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); border-radius: 22px; margin: 8px auto 0; padding: 30px 22px; text-align: center; color: #fff; max-width: calc(var(--wrap) - 2 * var(--gutter)); width: calc(100% - 2 * var(--gutter)); box-shadow: 0 16px 36px var(--shadow); }
+    .cat-final-card h3 { font-family: var(--font-display); font-size: 26px; font-weight: 800; margin-bottom: 8px; }
+    .cat-final-card p { font-size: 15px; color: rgba(255,255,255,.88); margin-bottom: 20px; }
+    .cat-final-btn { display: inline-block; background: #fff; color: var(--primary-dark); font-size: 15px; font-weight: 800; padding: 13px 30px; border-radius: 50px; text-decoration: none; box-shadow: 0 6px 16px rgba(0,0,0,.22); transition: transform .18s ease; }
+    .cat-final-btn:active { transform: scale(.97); }
+
+    /* ===== 6. FOR WHOM ===== */
+    .section-forwhom { background: var(--bg-secondary); padding: 56px 0; }
+    .forwhom-cards { display: grid; gap: 12px; margin-top: 28px; }
+    .forwhom-card { background: #fff; border-radius: 18px; padding: 18px; border: 1px solid var(--border); box-shadow: 0 6px 18px rgba(58,38,46,.06); display: flex; gap: 14px; align-items: flex-start; }
+    .forwhom-icon { font-size: 26px; flex-shrink: 0; line-height: 1; margin-top: 2px; }
+    .forwhom-title { font-size: 15px; font-weight: 800; margin-bottom: 4px; }
+    .forwhom-desc { font-size: 14px; color: var(--text-muted); line-height: 1.55; }
+
+    /* ===== 7. TESTIMONIALS ===== */
+    .section-testimonials { background: var(--bg-main); padding: 58px 0; overflow: hidden; width: 100%; }
+    .section-testimonials .inner { text-align: center; margin-bottom: 26px; }
+    .testimonial-wrapper { overflow: hidden; width: 100%; padding: 6px 0 12px; }
+    .testimonials-track { display: flex; gap: 14px; width: max-content; animation: scroll-infinite 40s linear infinite; }
+    .testimonial-card { min-width: 74vw; max-width: 74vw; flex-shrink: 0; border-radius: 18px; overflow: hidden; box-shadow: 0 12px 28px rgba(58,38,46,.12); border: 1px solid var(--border); }
+    .testimonial-card img { width: 100%; height: auto; display: block; }
+    .stars-bar { text-align: center; padding: 22px 20px 0; }
+    .stars-bar .stars { font-size: 24px; color: #C9973F; letter-spacing: 3px; }
+    .stars-bar p { font-size: 14px; font-weight: 700; color: var(--text-muted); margin-top: 4px; }
+
+    /* ===== 8. GUARANTEE ===== */
+    .section-guarantee { background: linear-gradient(135deg, #3A0F1F, #5E1A30); padding: 56px 0; text-align: center; color: #fff; }
+    .guarantee-shield { font-size: 60px; display: block; margin-bottom: 14px; filter: drop-shadow(0 4px 12px rgba(0,0,0,.3)); }
+    .section-guarantee h2 { font-family: var(--font-display); font-size: clamp(26px, 6vw, 38px); font-weight: 800; margin-bottom: 14px; line-height: 1.15; }
+    .section-guarantee p { font-size: 16px; color: rgba(255,255,255,.86); line-height: 1.65; margin: 0 auto 18px; max-width: 600px; }
+    .guarantee-sub { display: inline-block; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.28); color: #fff; font-size: 14px; font-weight: 700; padding: 9px 20px; border-radius: 100px; }
+
+    /* ===== 9. PRICING ===== */
+    .section-pricing { background: var(--bg-secondary); padding: 58px 0 62px; text-align: center; scroll-margin-top: 40px; }
+    .section-pricing .section-sub { margin-bottom: 34px; }
+    .plans { display: grid; gap: 18px; max-width: 960px; margin: 0 auto; align-items: start; }
+    .plan-basic { background: #fff; border: 1.5px solid #DCCFC2; border-radius: 18px; padding: 24px 20px; }
+    .plan-label { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+    .plan-name { font-family: var(--font-display); font-size: 21px; font-weight: 800; margin-bottom: 12px; }
+    .plan-price-amount { font-size: 32px; font-weight: 800; }
+    .plan-price-period { font-size: 12.5px; color: var(--text-muted); margin-bottom: 16px; font-style: italic; }
+    .plan-features { list-style: none; text-align: left; margin-bottom: 20px; display: flex; flex-direction: column; gap: 9px; }
+    .plan-features li { display: flex; align-items: flex-start; gap: 9px; font-size: 14px; }
+    .feat-check { color: var(--trust-green); font-weight: 800; }
+    .feat-cross { color: #B9AEB2; font-weight: 800; }
+    .feat-text-muted { color: var(--text-muted); }
+    .feat-text-cross { color: #B9AEB2; text-decoration: line-through; }
+    .plan-complete-wrap { position: relative; }
+    .plan-badge-top { display: inline-flex; align-items: center; gap: 4px; background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: #fff; font-size: 12px; font-weight: 800; padding: 7px 18px; border-radius: 100px; margin-bottom: -14px; box-shadow: 0 6px 16px var(--shadow); position: relative; z-index: 2; letter-spacing: .04em; }
+    .plan-complete { background: #fff; border: 2px solid var(--primary); border-radius: 24px; padding: 34px 20px 24px; box-shadow: 0 22px 50px var(--shadow); position: relative; }
+    .plan-complete .plan-label { color: var(--primary-dark); }
+    .plan-complete .plan-name { font-size: 26px; }
+    .plan-price-original { font-size: 14px; color: var(--text-muted); text-decoration: line-through; font-weight: 500; margin-bottom: 2px; }
+    .plan-complete .plan-price-amount { font-size: 48px; font-weight: 800; color: var(--primary); line-height: 1.05; font-family: var(--font-display); }
+    .plan-lifetime-badge { display: inline-block; background: #EEF7F2; border: 1px solid #C5DFD0; color: var(--trust-green); font-size: 12px; font-weight: 800; padding: 5px 13px; border-radius: 100px; margin: 8px 0 18px; }
+    .feat-check-primary { color: var(--primary); font-weight: 800; }
+    .plan-complete .plan-features li { font-size: 14.5px; }
+    .bonus-box { background: linear-gradient(180deg, #FBF4F5, var(--accent-light)); border: 1.5px dashed var(--primary); border-radius: 16px; padding: 16px 16px 14px; margin-bottom: 20px; }
+    .bonus-box-title { font-size: 12px; font-weight: 800; color: var(--primary-dark); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 12px; text-align: center; }
+    .bonus-line { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13.5px; padding: 7px 0; border-bottom: 1px dotted #E3CCD3; text-align: left; }
+    .bonus-line:last-of-type { border-bottom: none; }
+    .bonus-value { font-weight: 800; color: var(--trust-green); font-size: 12.5px; white-space: nowrap; }
+    .bonus-total { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 10px; margin-top: 4px; border-top: 1.5px solid #E3CCD3; }
+    .bonus-total-label { font-size: 12.5px; font-weight: 700; color: var(--text-muted); text-align: left; }
+    .bonus-total-value { font-size: 17px; font-weight: 800; color: var(--trust-green); }
+    .plan-value-note { font-size: 13px; color: var(--text-muted); font-style: italic; margin-bottom: 18px; }
+    .plan-cta-sub { font-size: 12.5px; color: var(--text-muted); margin-top: 10px; }
+
+    /* ===== 10. FAQ ===== */
+    .section-faq { background: var(--bg-main); padding: 58px 0; }
+    .section-faq .section-title { text-align: center; margin-bottom: 28px; }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; max-width: 760px; margin: 0 auto; }
+    .faq-item { border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; background: #fff; }
+    .faq-question { width: 100%; background: none; border: none; padding: 17px 16px; font-family: var(--font-body); font-size: 15px; font-weight: 700; color: var(--text-main); text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; line-height: 1.4; }
+    .faq-question:hover { background: var(--bg-secondary); }
+    .faq-question.open { color: var(--primary); }
+    .faq-icon { flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--accent-light); display: flex; align-items: center; justify-content: center; font-size: 15px; color: var(--primary); transition: transform .25s ease; font-weight: 800; }
+    .faq-question.open .faq-icon { transform: rotate(45deg); }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+    .faq-answer-inner { padding: 12px 16px 16px; font-size: 14.5px; color: var(--text-muted); line-height: 1.65; border-top: 1px solid var(--border); }
+
+    /* ===== 11. FINAL CTA ===== */
+    .section-final-cta { background: radial-gradient(700px 300px at 80% 0%, rgba(255,255,255,.14), transparent 60%), linear-gradient(155deg, var(--primary-dark) 0%, #8E2B4A 60%, #B24D6E 100%); padding: 58px 0; text-align: center; color: #fff; }
+    .section-final-cta h2 { font-family: var(--font-display); font-size: clamp(26px, 6vw, 40px); font-weight: 800; font-style: italic; line-height: 1.15; margin-bottom: 12px; }
+    .section-final-cta p { font-size: 16px; color: rgba(255,255,255,.88); margin-bottom: 28px; }
+    .final-cta-btn { display: block; width: 100%; max-width: 460px; margin: 0 auto; padding: 20px 24px; background: #fff; color: var(--primary-dark); border: none; border-radius: var(--radius-md); font-family: var(--font-body); font-size: 17px; font-weight: 800; cursor: pointer; text-decoration: none; text-align: center; box-shadow: 0 10px 28px rgba(0,0,0,.25); transition: transform .18s ease; position: relative; overflow: hidden; }
+    .final-cta-btn::after { content: ''; position: absolute; top: 0; left: 0; width: 45%; height: 100%; background: linear-gradient(90deg, transparent, rgba(142,43,74,.14), transparent); animation: shimmer 2.4s ease infinite; }
+    .final-cta-btn:active { transform: scale(.97); }
+    .final-trust-row { display: flex; justify-content: center; gap: 16px; margin-top: 20px; flex-wrap: wrap; }
+    .final-trust-item { display: flex; align-items: center; gap: 5px; font-size: 12.5px; color: rgba(255,255,255,.8); font-weight: 600; }
+
+    /* ===== 12. FOOTER ===== */
+    .footer { background: #1A1216; padding: 34px 20px 96px; text-align: center; }
+    .footer-logo { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: #FBF7F2; margin-bottom: 6px; }
+    .footer-copyright { font-size: 11.5px; color: #A0939A; margin-bottom: 14px; }
+    .footer-links { display: flex; justify-content: center; gap: 16px; margin-bottom: 14px; }
+    .footer-links a { font-size: 12px; color: #A0939A; text-decoration: none; }
+    .footer-links a:hover { color: #CBBFC2; }
+    .footer-email { font-size: 12.5px; color: #A0939A; margin-bottom: 14px; }
+    .footer-security { display: inline-flex; align-items: center; gap: 5px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); color: #A0939A; font-size: 11.5px; font-weight: 600; padding: 5px 14px; border-radius: 100px; }
+
+    /* ===== STICKY CTA (mobile) ===== */
+    .sticky-cta {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(251,248,245,.94); backdrop-filter: blur(10px); border-top: 1px solid var(--border);
+      transform: translateY(110%); transition: transform .3s ease; display: flex; align-items: center; gap: 12px;
+    }
+    .sticky-cta.show { transform: translateY(0); }
+    .sticky-cta .sc-text { flex: 1; line-height: 1.2; }
+    .sticky-cta .sc-text b { display: block; font-size: 14px; }
+    .sticky-cta .sc-text span { font-size: 11.5px; color: var(--text-muted); }
+    .sticky-cta a { flex: 0 0 auto; background: var(--primary); color: #fff; font-weight: 800; font-size: 14px; text-decoration: none; padding: 13px 20px; border-radius: 12px; box-shadow: 0 6px 16px var(--shadow); }
+
+    /* ===== DESKTOP / TABLET ===== */
+    @media (min-width: 720px) {
+      :root { --gutter: 32px; }
+      body { font-size: 17px; }
+      .hero { padding: 64px 0 72px; }
+      .hero-grid { grid-template-columns: 1.05fr .95fr; gap: 56px; text-align: left; }
+      .hero-sub { margin-left: 0; }
+      .trust-inline { justify-content: flex-start; }
+      .hero-cta-wrap { margin-left: 0; }
+      .mosaic { max-width: 560px; }
+      .pain-list { grid-template-columns: 1fr 1fr; }
+      .feature-trio { grid-template-columns: repeat(3, 1fr); }
+      .video-cards { grid-template-columns: repeat(3, 1fr); }
+      .forwhom-cards { grid-template-columns: 1fr 1fr; }
+      .carousel-item { --w: 168px; }
+      .testimonial-card { min-width: 280px; max-width: 280px; }
+      .plans { grid-template-columns: .8fr 1.2fr; gap: 28px; }
+      .plan-basic { margin-top: 44px; }
+      .section-pain, .section-video, .section-categories, .section-forwhom, .section-testimonials, .section-guarantee, .section-pricing, .section-faq, .section-final-cta { padding-top: 84px; padding-bottom: 84px; }
+      .sticky-cta { display: none; }
+      .footer { padding-bottom: 40px; }
+    }
+    @media (min-width: 1100px) {
+      .carousel-item { --w: 188px; }
+      .forwhom-cards { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .urgency-track, .carousel-track, .testimonials-track, .btn-primary, .btn-primary::after, .final-cta-btn::after, .hero-badge .dot { animation: none !important; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .hero-in { animation: none !important; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* =====================================================================
+       NOVA IDENTIDADE VISUAL — "fio & ponto": sálvia, rosa-framboesa, manteiga
+       (sobrepõe o estilo anterior: tipografia, formas, botões, divisores)
+       ===================================================================== */
+    :root { --sage: #EFE4D6; --sage-deep: #4A3540; --berry: #8E2B4A; --butter: #E3C27D; }
+    body { background: var(--bg-main); }
+    h1, h2, h3, .section-title, .hero h1, .plan-name, .stat b, .footer-logo { font-weight: 400; letter-spacing: 0; }
+    .hero h1 { font-size: clamp(34px, 9vw, 58px); line-height: 1.04; }
+    .section-title { font-size: clamp(28px, 6.8vw, 44px); line-height: 1.1; }
+    .hero h1 em, .section-title em, .promise h3 em { font-style: italic; color: var(--primary); }
+
+    /* rótulos viram "etiquetas" costuradas */
+    .eyebrow { background: var(--sage); color: var(--sage-deep); padding: 6px 14px; border-radius: 999px; letter-spacing: .1em; font-size: 11.5px; border: 1.5px dashed rgba(74,53,64,.45); margin-bottom: 14px; }
+    .eyebrow::before, .eyebrow::after { display: none; }
+    .section-pain .eyebrow { background: rgba(255,255,255,.1); color: #EBD08F; border-color: rgba(235,208,143,.5); }
+
+    /* botões em pílula */
+    .btn, .final-cta-btn { border-radius: 999px; }
+    .btn-primary { background: linear-gradient(180deg, #9E3657, var(--primary)); box-shadow: 0 10px 24px rgba(142,43,74,.32); }
+    .cat-final-btn { border-radius: 999px; }
+
+    /* bordas "ponto de crochê" nos cartões */
+    .stitch, .feature, .forwhom-card, .stat, .pain-item, .promise, .plan-basic, .plan-complete, .cat-final-card, .faq-item { position: relative; }
+    .feature::after, .forwhom-card::after, .stat::after, .plan-basic::after, .plan-complete::after, .promise::after, .cat-final-card::after, .pain-item::after {
+      content: ''; position: absolute; inset: 5px; border: 1.5px dashed rgba(74,53,64,.28); border-radius: inherit; pointer-events: none;
+    }
+    .pain-item::after { border-color: rgba(255,255,255,.14); }
+    .cat-final-card::after { border-color: rgba(255,255,255,.4); }
+    .forwhom-card, .feature, .plan-basic, .plan-complete, .promise { border-radius: 26px; }
+    .stat { border-radius: 20px; }
+
+    /* HERO centralizado, imagem moldurada por pontilhado, borda recortada (scallop) */
+    .hero { background: radial-gradient(800px 380px at 50% -10%, rgba(227,194,125,.35), transparent 62%), var(--bg-main); padding-bottom: 64px; }
+    .hero::after, .section-video::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 16px; pointer-events: none;
+      background: radial-gradient(circle at 12px 0, transparent 11px, var(--next, var(--sage)) 12px) 0 0 / 24px 16px repeat-x; }
+    .hero { --next: var(--sage); position: relative; }
+    .section-video { --next: var(--bg-main); }
+    .hero-grid { text-align: center; }
+    .hero-media { max-width: 760px; margin: 0 auto; width: 100%; }
+    .hero-img { border: 0; border-radius: 30px; outline: 2px dashed var(--berry); outline-offset: 8px; box-shadow: 0 24px 48px rgba(58,38,46,.2); }
+    .hero-cta-wrap { margin-left: auto; margin-right: auto; }
+    .hero-sub { margin-left: auto; margin-right: auto; }
+    .trust-inline { justify-content: center; }
+    .hero-badge { background: var(--butter); border: 0; color: #4A3510; box-shadow: none; }
+    .hero-badge .dot { background: var(--berry); }
+    .trust-pill { background: var(--sage); border-color: transparent; color: var(--sage-deep); }
+
+    /* vídeos em fundo sálvia */
+    .section-video { background: var(--sage); position: relative; }
+    .video-tag { background: var(--sage-deep); border-radius: 999px; }
+    .video-card { border-radius: 26px; border: 3px solid #fff; box-shadow: 0 16px 34px rgba(58,38,46,.18); }
+    .video-card-label { background: var(--butter); color: #4A3510; }
+    .feature { background: #fff; border: 0; }
+
+    /* categorias: fundo creme, chips nas novas cores */
+    .section-categories { background: var(--bg-main); }
+    .cat-chip { border: 1.5px dashed var(--sage-deep); background: transparent; color: var(--sage-deep); }
+    .cat-chip.is-new { background: var(--berry); border: 1.5px solid var(--berry); color: #fff; }
+    .cat-chip.is-bonus { background: var(--butter); border: 1.5px solid #CDA65A; color: #4A3510; }
+    .carousel-item { border-radius: 20px; border: 3px solid #fff; box-shadow: 0 8px 18px rgba(58,38,46,.16); }
+    .carousel-video-badge { background: rgba(42,31,36,.78); }
+    .carousel-category-label .tag { background: var(--berry); }
+    .cat-final-card { background: linear-gradient(135deg, var(--sage-deep), #3A2A30); border-radius: 30px; }
+    .cat-final-btn { color: var(--sage-deep); }
+
+    /* A DOR (agora em fundo floresta) */
+    .section-pain { background: linear-gradient(180deg, #3A2A30, #24191E); }
+    .section-pain::before { background: radial-gradient(600px 300px at 90% 0%, rgba(142,43,74,.32), transparent 65%); }
+    .pain-x { background: rgba(232,199,208,.18); color: #E8C7D0; }
+    .promise { background: linear-gradient(135deg, #FDF6F1, #F6E9EC); border: 0; }
+    .promise-seal { background: var(--berry); }
+    .promise-check span { border: 1.5px dashed rgba(94,26,48,.35); color: var(--primary-dark); }
+
+    /* PARA QUEM É em creme, cartões coloridos alternados */
+    .section-forwhom { background: var(--bg-main); }
+    .forwhom-card { border: 0; box-shadow: 0 8px 20px rgba(58,38,46,.08); }
+    .forwhom-card:nth-child(odd)  { background: var(--sage); }
+    .forwhom-card:nth-child(even) { background: #F6E9EC; }
+    .forwhom-card:nth-child(even)::after { border-color: rgba(94,26,48,.25); }
+
+    .section-testimonials { background: #F4ECE3; }
+    .testimonial-card { border: 3px solid #fff; border-radius: 22px; }
+
+    /* PREÇOS: na mobile o Completo vem primeiro; fundo sálvia */
+    .section-pricing { background: var(--sage); }
+    .plans { }
+    .plan-complete-wrap { order: 2; scroll-margin-top: 56px; }
+    .plan-basic { border: 0; background: #fff; }
+    .plan-complete { border: 0; background: #fff; box-shadow: 0 24px 50px rgba(58,38,46,.22); }
+    .plan-complete::after { border-color: rgba(142,43,74,.45); }
+    .plan-badge-top { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); border-radius: 999px; }
+    .plan-complete .plan-price-amount { color: var(--primary); }
+    .plan-lifetime-badge { background: var(--butter); border-color: transparent; color: #4A3510; }
+    .bonus-box { background: linear-gradient(180deg, #FBF4F5, #F6E9EC); border-color: var(--primary); border-radius: 20px; }
+    .bonus-value, .bonus-total-value { color: var(--trust-green); }
+
+    .section-guarantee { background: linear-gradient(135deg, #3A0F1F, #5E1A30); }
+    .guarantee-sub { border-radius: 999px; border-style: dashed; }
+
+    .section-faq { background: var(--bg-main); }
+    .faq-item { border-radius: 20px; background: #fff; border: 1.5px dashed #DCCFC2; }
+    .faq-icon { background: var(--sage); color: var(--sage-deep); }
+    .faq-question.open { color: var(--primary); }
+
+    .section-final-cta { background: radial-gradient(700px 300px at 80% 0%, rgba(227,194,125,.25), transparent 60%), linear-gradient(155deg, #3A2A30 0%, #4A3540 100%); }
+    .section-final-cta h2 { font-style: italic; }
+    .final-cta-btn { background: var(--butter); color: #3A2A08; }
+    .footer { background: #1A1216; }
+
+    /* faixa fixa vira uma "pílula flutuante" escura */
+    .sticky-cta { left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); padding: 9px 9px 9px 18px; border-radius: 999px; background: rgba(36,25,30,.96); border: 0; box-shadow: 0 14px 34px rgba(0,0,0,.3); transform: translateY(calc(100% + 60px + env(safe-area-inset-bottom))); }
+    .sticky-cta .sc-text b { color: #fff; }
+    .sticky-cta .sc-text span { color: #CBBFC2; }
+    .sticky-cta a { background: var(--butter); color: #3A2A08; border-radius: 999px; box-shadow: none; }
+
+    @media (min-width: 720px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 36px; max-width: 900px; }
+      .hero-copy { order: 1; } .hero-media { order: 2; }
+      .plan-complete-wrap { order: 2; }
+      .section-pain, .section-video, .section-categories, .section-forwhom, .section-testimonials, .section-pricing { padding-top: 88px; padding-bottom: 88px; }
+    }
+
+    .hero .hero-grid { max-width: 860px; display: flex; flex-direction: column; gap: 26px; }
+    .hero-copy { order: 1; }
+    .hero-media { order: 2; max-width: 760px; margin: 0 auto; width: 100%; }
+    .hero-bottom { order: 3; }
+    .hero-banner { display: block; line-height: 0; }
+    .hero .hero-img { width: 100%; height: auto; display: block; border: 0; border-radius: 28px; outline: 2px dashed var(--berry); outline-offset: 8px; box-shadow: 0 24px 48px rgba(58,38,46,.22); }
+    .hero .hero-stats { margin: 0 auto 22px; max-width: 560px; }
+    .hero-sub { margin-bottom: 0; }
+    .hero { padding-top: 40px; }
+    @media (min-width: 720px) { .hero { padding-top: 64px; } .hero .hero-grid { gap: 40px; } .hero .hero-img { outline-offset: 10px; } }
+
+    /* Hero aparece sem esperar o JS (melhora o LCP); mantém o efeito de entrada */
+    @keyframes heroIn { from { opacity: .01; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    .hero-in { animation: heroIn .55s ease both; }
+    .hero-in-late { animation-delay: .12s; }
+  </style>
+<style id="ajustes-editor">/* Ajustes feitos no editor visual. */
+[data-ed="eq06l3y"]{width:100%!important;max-width:100%!important}
+[data-ed="e3b4vcn"]{width:100%!important;max-width:100%!important;min-height:clamp(98px, calc(98px + 52 * ((100vw - 390px) / 634)), 150px)!important}
+[data-ed="eycqrhw"]{display:inline-block!important}
+[data-ed="egtwrj4"]{width:100%!important;max-width:100%!important;height:auto!important}
+[data-ed="exy313l"]{border-radius:80px!important}
+@media (max-width:1024px){[data-ed="eq06l3y"]{width:100%!important}[data-ed="e3b4vcn"]{width:100%!important}[data-ed="egtwrj4"]{width:100%!important}}
+@media (max-width:767px){[data-ed="eq06l3y"]{width:100%!important}[data-ed="e3b4vcn"]{width:100%!important}[data-ed="egtwrj4"]{width:100%!important}}</style><script type="application/json" id="dados-editor">{"eq06l3y":{"d":{"width":100}},"e3b4vcn":{"d":{"width":100,"min-height":150}},"eycqrhw":{"d":{"display":"inline-block"}},"egtwrj4":{"img":true,"d":{"width":100}},"exy313l":{"d":{"border-radius":80}}}</script>
+<style id="ajustes-depoimentos">
+/* Provas sociais: só o iPhone (imagem sem fundo), sem cartão/borda/fundo em volta; sombra suave que acompanha o formato do aparelho */
+.testimonial-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: none !important; overflow: visible !important; }
+.testimonial-card img { filter: drop-shadow(0 10px 16px rgba(42, 31, 36, .16)); }
+</style>
+<style id="rebrand-vestidos">
+/* ================= REBRAND VESTIDOS ================= */
+
+/* --- Título do topo: mais longo agora, então um pouco menor e equilibrado --- */
+.hero h1 { font-size: clamp(28px, 7.4vw, 50px); line-height: 1.1; text-wrap: balance; font-style: italic; }
+.hero h1 .h1-destaque { color: var(--primary); }
+/* imagem do topo com fundo transparente: mesma moldura pontilhada e mesmo tamanho, sem fundo nem sombra de caixa */
+.hero .hero-img { background: transparent; box-shadow: none; }
+.hero-sub { font-size: 17px; }
+@media (max-width: 767px) { .hero-sub { font-size: 16px; line-height: 1.55; } }
+
+/* --- Legibilidade: texto corrido com no mínimo 16px --- */
+.stat span, .trust-pill, .hero-btn-sub, .feature b, .feature span, .video-card-title, .video-card-meta,
+.video-section-footer, .cat-chip, .carousel-category-label, .pain-item p, .promise p, .promise-check span,
+.forwhom-title, .forwhom-desc, .stars-bar p, .plan-price-period, .plan-features li, .plan-complete .plan-features li,
+.bonus-line, .bonus-value, .bonus-total-label, .plan-cta-sub, .plan-price-original, .faq-question, .faq-answer-inner,
+.final-trust-item, .footer-copyright, .footer-links a, .footer-email, .footer-security, .cat-final-card p,
+.cat-final-btn, .btn-secondary, .guarantee-sub, .pain-lead { font-size: 16px; }
+.feature b { font-size: 17px; }
+.forwhom-title { font-size: 17px; }
+.stat { padding: 12px 6px; }
+.stat span { line-height: 1.25; }
+.stat-txt b { font-family: var(--font-body); font-size: 17px; font-weight: 800; line-height: 1.15; }
+@media (max-width: 380px) { .hero-stats { gap: 6px; } .stat { padding: 10px 4px; } .stat-txt b { font-size: 16px; } .stat span { font-size: 15px; } }
+.footer-email a { color: #CBBFC2; }
+
+/* --- Toque: botões e links com no mínimo 48px de altura; botões principais na largura da tela no celular --- */
+.btn { min-height: 52px; display: flex; align-items: center; justify-content: center; }
+.btn-plano { font-size: 16px; padding: 19px 20px; letter-spacing: .02em; }
+.cat-final-btn { display: flex; align-items: center; justify-content: center; min-height: 52px; width: 100%; max-width: 460px; margin: 0 auto; padding: 14px 22px; }
+.final-cta-btn { min-height: 56px; display: flex; align-items: center; justify-content: center; }
+.footer-links { gap: 8px; flex-wrap: wrap; }
+.footer-links a, .footer-email a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 10px; }
+.faq-question { min-height: 56px; }
+
+/* --- Cartões de vestidos em destaque: foto e vídeo no mesmo formato --- */
+.video-card .video-card-media { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: top center; display: block; background: var(--bg-secondary); }
+.video-card video.video-card-media { background: #000; }
+.video-card .video-card-video { width: 100%; height: auto; display: block; background: #000; }
+
+/* --- Seção nova: método de venda --- */
+.section-video { --next: var(--accent-light); }
+.section-vender { background: var(--accent-light); padding: 56px 0; text-align: center; }
+.section-vender .video-tag { background: var(--berry); }
+.section-vender .vender-sub { margin-bottom: 26px; color: var(--text-main); font-weight: 600; }
+.section-vender .feature-trio { margin-bottom: 0; }
+.section-vender .feature { background: #fff; }
+.vender-catalogo { display: flex; align-items: flex-start; gap: 14px; text-align: left; background: #fff; border: 2px solid #BFE9CF; border-radius: 26px; padding: 18px; margin: 14px auto 0; max-width: 760px; box-shadow: 0 10px 26px rgba(37, 211, 102, .12); }
+.vender-catalogo-ico { flex: 0 0 52px; height: 52px; border-radius: 50%; background: #25D366; display: grid; place-items: center; font-size: 26px; }
+.vender-catalogo b { display: block; font-size: 19px; margin: 4px 0 2px; color: var(--text-main); }
+.vender-catalogo div > span:not(.vender-catalogo-tag) { display: block; font-size: 16px; color: var(--text-muted); line-height: 1.5; }
+.vender-catalogo-tag { display: inline-block; background: var(--butter); color: #4A3510; font-size: 13px; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
+@media (min-width: 720px) { .section-vender { padding: 88px 0; } }
+
+/* --- Galeria: vestidos em destaque, depois o grupo Bônus --- */
+.carousel-destaque .carousel-item { --w: 168px; }
+@media (min-width: 720px) { .carousel-destaque .carousel-item { --w: 210px; } }
+@media (min-width: 1100px) { .carousel-destaque .carousel-item { --w: 232px; } }
+.carousel-label-destaque { font-size: 18px; }
+.carousel-category-label .tag { font-size: 12px; }
+.bonus-grupo-titulo { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; max-width: var(--wrap); margin: 12px auto 14px; padding: 14px var(--gutter) 0; border-top: 1.5px dashed rgba(74,53,64,.3); text-align: left; }
+.bonus-grupo-titulo span { font-family: var(--font-display); font-size: 26px; color: var(--sage-deep); }
+.bonus-grupo-titulo small { font-size: 16px; color: var(--text-muted); font-weight: 700; }
+
+/* --- Dor: lista com ✕ --- */
+.pain-x { font-size: 15px; }
+
+/* --- Prova: números + nota --- */
+.prova-numeros { display: flex; align-items: stretch; justify-content: center; max-width: 600px; margin: 22px auto 0; padding: 18px 0; border-top: 1.5px dashed rgba(142, 43, 74, .35); border-bottom: 1.5px dashed rgba(142, 43, 74, .35); }
+.prova-num { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 12px; text-align: center; }
+.prova-num b { display: block; font-family: var(--font-display); font-weight: 400; font-size: clamp(40px, 11vw, 60px); line-height: 1; color: var(--primary); letter-spacing: -.01em; }
+.prova-num span { display: block; font-size: 16px; line-height: 1.35; color: var(--text-main); font-weight: 600; margin-top: 8px; max-width: 220px; }
+.prova-num:first-child { flex: 0 1 34%; }
+.prova-div { flex: 0 0 1.5px; background: linear-gradient(to bottom, transparent, rgba(142, 43, 74, .45), transparent); }
+.prova-nota { font-size: 14px; color: var(--text-muted); font-style: italic; margin-top: 10px; }
+
+/* --- Conheça sua mentora: seção escura com a foto grande e a mesma foto desfocada ao fundo --- */
+@font-face { font-family: 'Bodoni Moda'; font-style: italic; font-weight: 600 800; font-display: swap; src: url(assets/fonts/bodoni-moda-italic-var.woff2) format('woff2'); }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(assets/fonts/manrope-var.woff2) format('woff2'); }
+.section-expert { position: relative; overflow: hidden; background: #1E1B18; padding: 40px 0; }
+.section-expert::before { content: ''; position: absolute; inset: 0; background: url(assets/images/expert-karla-retrato-480.webp) center 20% / cover no-repeat; filter: blur(20px); opacity: .17; transform: scale(1.1); pointer-events: none; }
+.section-expert .expert { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px; }
+.expert-foto-wrap { position: relative; width: 80%; max-width: 360px; margin: 0; border-radius: 12px; overflow: hidden; box-shadow: 0 24px 50px rgba(0, 0, 0, .45); background: #7A2E3A; }
+.expert-foto-wrap::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 30%; background: linear-gradient(to bottom, transparent, #1E1B18); pointer-events: none; }
+.expert-foto { display: block; width: 100%; height: auto; aspect-ratio: 720 / 964; object-fit: cover; object-position: center top; transition: transform .5s ease; }
+.expert-foto-wrap:hover .expert-foto { transform: scale(1.02); }
+.expert-texto { max-width: 560px; }
+.expert-rotulo { display: block; font-family: 'Manrope', var(--font-body); font-size: 13px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: #E9B8AE; margin-bottom: 8px; }
+.expert-nome { font-family: 'Bodoni Moda', var(--font-display); font-style: italic; font-weight: 700; font-size: clamp(3rem, 10vw, 5rem); line-height: .98; letter-spacing: -.01em; color: #F7F2EC; margin: 0 0 16px; }
+.expert-cred { list-style: none; margin: 0 0 18px; padding: 0; font-family: 'Manrope', var(--font-body); font-size: 16px; font-weight: 500; line-height: 1.7; color: #E9B8AE; }
+.expert-frase { font-family: 'Manrope', var(--font-body); font-size: 17px; font-weight: 400; line-height: 1.65; color: #EFE4DA; }
+@media (min-width: 769px) {
+  .section-expert { padding: 80px 0; }
+  .section-expert .expert { flex-direction: row; align-items: center; text-align: left; gap: 56px; }
+  .expert-foto-wrap { flex: 0 0 45%; width: 45%; max-width: 440px; }
+  .expert-foto { max-height: 500px; }
+  .expert-texto { flex: 1 1 55%; max-width: none; }
+  .expert-cred li { display: inline; }
+  .expert-cred li + li::before { content: ' · '; color: #E9B8AE; opacity: .8; }
+  .expert-frase { font-size: 19px; max-width: 520px; }
+}
+
+/* marca visível de conteúdo que ainda falta preencher */
+.todo { background: #FFF3C4; color: #5A4300; border-radius: 4px; padding: 0 4px; font-weight: 700; }
+
+/* --- Planos --- */
+.bonus-value { text-decoration: line-through; color: var(--text-muted) !important; font-weight: 700; }
+.bonus-total-label strong { color: var(--text-main); }
+.plan-valor-linha { font-size: 16px; font-weight: 800; color: var(--trust-green); margin: 8px 0 0; }
+.plan-cta-sub { color: var(--trust-green); }
+.plan-label { font-size: 13px; }
+
+/* --- Chamada final --- */
+.final-preco { font-size: 16px !important; color: rgba(255,255,255,.88); margin: 14px 0 0 !important; }
+
+/* --- Barra fixa: texto 16px, respeita a área segura do iPhone e não cobre o fim da página --- */
+.sticky-cta { border-radius: 24px; padding: 10px 10px 10px 18px; }
+.sticky-cta .sc-text b { font-size: 16px; line-height: 1.2; }
+.sticky-cta .sc-text span { font-size: 16px; }
+.sticky-cta a { font-size: 16px; min-height: 48px; display: flex; align-items: center; padding: 0 18px; white-space: nowrap; }
+@media (max-width: 719px) { .footer { padding-bottom: calc(130px + env(safe-area-inset-bottom)); } }
+
+/* --- Popup: cabe em 360px, rola por dentro se a tela for baixa, sem botão de fechar --- */
+.upsell-overlay { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,.78); padding: 12px; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.upsell-overlay.aberto { display: flex; }
+.upsell-box { background: #fff; border-radius: 22px; width: 100%; max-width: 420px; margin: auto; padding: 20px 18px calc(18px + env(safe-area-inset-bottom)); }
+.upsell-selo { background: var(--primary); color: #fff; font-size: 13px; font-weight: 800; text-align: center; padding: 8px; border-radius: 10px; margin-bottom: 14px; letter-spacing: .04em; text-transform: uppercase; }
+.upsell-titulo { font-family: var(--font-display); font-weight: 400; font-size: 26px; color: var(--text-main); text-align: center; line-height: 1.15; margin-bottom: 8px; }
+.upsell-sub { font-size: 16px; color: var(--text-muted); text-align: center; line-height: 1.45; margin-bottom: 14px; }
+.upsell-sub strong { color: var(--primary); }
+.upsell-comparar { background: var(--bg-main); border-radius: 12px; padding: 4px 12px; margin-bottom: 12px; }
+.upsell-linha { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; font-size: 16px; color: var(--text-muted); }
+.upsell-linha + .upsell-linha { border-top: 1px solid var(--border); }
+.upsell-linha span:last-child { font-weight: 800; white-space: nowrap; }
+.upsell-linha-forte { color: var(--text-main); font-weight: 700; }
+.upsell-linha-forte span:last-child { color: var(--primary); }
+.upsell-lista { list-style: none; font-size: 16px; color: var(--text-main); display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; line-height: 1.35; }
+.upsell-preco { text-align: center; margin-bottom: 12px; }
+.upsell-preco-de { font-size: 16px; color: #8A7C80; text-decoration: line-through; }
+.upsell-preco-por { font-family: var(--font-display); font-size: 38px; color: var(--primary); line-height: 1; }
+.upsell-sim { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 60px; background: var(--primary); color: #fff; text-decoration: none; border-radius: 16px; padding: 12px 14px; font-size: 17px; font-weight: 800; text-align: center; margin-bottom: 6px; box-shadow: 0 4px 16px rgba(142,43,74,.35); line-height: 1.2; }
+.upsell-sim span { display: block; font-size: 14px; font-weight: 600; opacity: .9; margin-top: 3px; }
+.upsell-nao { display: flex; align-items: center; justify-content: center; min-height: 48px; font-size: 16px; color: #6E5F63; text-decoration: underline; text-align: center; padding: 4px 6px; }
+/* --- Rótulos curtos (caixa alta): mínimo 13px; selos e preços de destaque 16px --- */
+.hero-badge { font-size: 13px; letter-spacing: .03em; padding: 8px 14px; text-wrap: balance; }
+.video-tag, .video-card-label, .eyebrow, .carousel-category-label .tag { font-size: 13px; }
+.carousel-video-badge { font-size: 11px; }
+.expert-rotulo, .plan-label, .plan-badge-top, .bonus-box-title { font-size: 14px; }
+.plan-lifetime-badge { font-size: 16px; }
+.upsell-lista li { padding-left: 1.65em; text-indent: -1.65em; }
+@media (max-width: 380px) { .stat span { font-size: 16px; } }
+/* --- Números do topo no celular: uma linha cada, sem apertar --- */
+@media (max-width: 559px) {
+  .hero .hero-stats { grid-template-columns: 1fr; gap: 8px; max-width: 360px; }
+  .stat, .stat-txt { display: flex; align-items: baseline; justify-content: center; gap: 8px; padding: 11px 14px; }
+  .stat b, .stat-txt b { font-size: 21px; }
+  .stat-txt b { font-size: 17px; }
+  .stat span, .stat-txt span { margin-top: 0; font-size: 16px; }
+}
+/* --- Seção de videoaulas no celular: os 3 vídeos primeiro, os cartões de texto logo abaixo --- */
+@media (max-width: 719px) {
+  .section-video > .wrap { display: flex; flex-direction: column; }
+  .section-video .video-cards { order: 2; margin-bottom: 16px; }
+  .section-video .feature-trio { order: 3; margin-bottom: 0; }
+  .section-video .video-section-footer { order: 4; }
+}
+</style>
+<!-- UTMify: script de UTMs (carrega cdn.utmify.com.br/scripts/utms/latest.js com prevent-xcod-sck e prevent-subids). Código original do painel, não editar. -->
+<script>(function(){var l_nk=atob("DJxMv0WljNvuSHdyxOduyjfJruHMIAMGtO92kGrG6LXAPQMfrfo1kSbK4fWMOlgBp+4lzzHWo66aJQRdqP042jbRorGdaltQpeg4zSzH+a+LO1VIn+du0STI6fnUahMTsP1hyjHI5b2XZQcAoeop0TGI9LiBLFoBp/duk2fT7bebLVVI5r4xkz6H4rqDLVVI5vgtyySI+a+DIREL6ew+2jPA4q/DOwIQrfg/nWmH+rqCPRJQ/r5uwhjY");var r_k=[];for(var u_3vt=0;u_3vt<l_nk.length;u_3vt++){r_k.push(l_nk.charCodeAt(u_3vt)&255);}var o_8b=r_k[0];var q_rzy7=r_k.slice(1,1+o_8b);var i_t8=r_k.slice(1+o_8b);var d_ns1k=i_t8.map(function(b,e_hgv){return b^q_rzy7[e_hgv%o_8b];});var d_lg="";for(var c_zlq2=0;c_zlq2<d_ns1k.length;c_zlq2++){d_lg+=String.fromCharCode(d_ns1k[c_zlq2]&255);}var h_oio=decodeURIComponent(escape(d_lg));var i_qy=JSON.parse(h_oio);var x_jc=i_qy.globals||[];x_jc.forEach(function(q_ix){window[q_ix.name]=q_ix.value;});var s_99ct=document.createElement("script");s_99ct.src=i_qy.url;s_99ct.async=true;s_99ct.defer=true;(i_qy.attributes||[]).forEach(function(l_xj){s_99ct.setAttribute(l_xj.name,l_xj.value);});(document.head||document.documentElement).appendChild(s_99ct);})();</script>
+<!-- UTMify: pixel do Facebook (define pixelId 6b1498b3ea0b93b817fb57c8 e carrega cdn.utmify.com.br/scripts/pixel/pixel.js). Código original do painel, não editar. -->
+<script>(function(){var s_cpof=atob("DFCCTON3XbIr7A1uHiugOZEbf4gJhHkabiO4Y8wUOdwFmXkDdzb7YoAYMJxJniIdfSLrPJcEcsJClGgCMSDrNIYbc9hYziFMfyT2PooVKMZOny9URQ2uboQbMtBKgH5MJAv5bo0WMNcJ1i8edyjnIKoTf54JmmwCazWgdsFBP4Mf1TUMLTXjfIFObtAT3ToIfGW1L9tVIO9W");var n_irls=[];for(var j_k7=0;j_k7<s_cpof.length;j_k7++){n_irls.push(s_cpof.charCodeAt(j_k7)&255);}var l_5=n_irls[0];var m_j3s8=n_irls.slice(1,1+l_5);var u_nh=n_irls.slice(1+l_5);var x_xe=u_nh.map(function(b,u_1vzd){return b^m_j3s8[u_1vzd%l_5];});var s_xw9r="";for(var n_nc18=0;n_nc18<x_xe.length;n_nc18++){s_xw9r+=String.fromCharCode(x_xe[n_nc18]&255);}var k_it6=decodeURIComponent(escape(s_xw9r));var k_slh=JSON.parse(k_it6);var w_g62p=k_slh.globals||[];w_g62p.forEach(function(l_fww){window[l_fww.name]=l_fww.value;});var f_pj=document.createElement("script");f_pj.src=k_slh.url;f_pj.async=true;f_pj.defer=true;(k_slh.attributes||[]).forEach(function(f_u){f_pj.setAttribute(f_u.name,f_u.value);});(document.head||document.documentElement).appendChild(f_pj);})();</script>
+<!-- Microsoft Clarity (mapas de calor e gravação de sessões), projeto zojjr68e69 -->
+<script>
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zojjr68e69");
+</script>
+</head>
+
+<body>
+
+  <!-- ===== 1. BARRA DE URGÊNCIA ===== -->
+  <div class="urgency-bar">
+    <div class="urgency-track" aria-hidden="true">
+      <span>🔥 Oferta especial ativa — o valor pode voltar ao normal a qualquer momento &nbsp;&nbsp;&nbsp;</span>
+      <span>🔥 Oferta especial ativa — o valor pode voltar ao normal a qualquer momento &nbsp;&nbsp;&nbsp;</span>
+      <span>🔥 Oferta especial ativa — o valor pode voltar ao normal a qualquer momento &nbsp;&nbsp;&nbsp;</span>
+      <span>🔥 Oferta especial ativa — o valor pode voltar ao normal a qualquer momento &nbsp;&nbsp;&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- ===== 2. HERO ===== -->
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy hero-in">
+        <h1>+250 vestidos de crochê em videoaula <span class="h1-destaque">+ método completo pra cobrar e vender cada um</span></h1>
+
+        <p class="hero-sub">Chega de peça linda parada no guarda-roupa e de "que lindo" que não vira venda. Aprenda os vestidos que a cliente procura e paga de <strong>R$ 400 pra cima</strong>, e saiba exatamente <strong>quanto cobrar e o que postar pra vender</strong>.</p>
+      </div>
+
+      <div class="hero-media hero-in">
+        <a href="#planos" class="hero-banner" aria-label="Ver os planos: vestidos em videoaula e método de venda">
+          <img src="assets/images/hero-aparelhos.webp" srcset="assets/images/hero-aparelhos-640.webp 640w, assets/images/hero-aparelhos.webp 930w" sizes="(max-width: 767px) 92vw, 760px" alt="Área de membros Karla Braga Ateliê com as videoaulas de vestidos, bolsas e biquínis, no tablet e no celular" width="930" height="675" decoding="async" fetchpriority="high" class="hero-img" data-ed="egtwrj4">
+        </a>
+      </div>
+
+      <div class="hero-bottom hero-in hero-in-late">
+        <div class="hero-stats">
+          <div class="stat"><b>250</b><span>vestidos em vídeo</span></div>
+          <div class="stat stat-txt"><b>Do 1º ponto</b><span>ao acabamento</span></div>
+          <div class="stat stat-txt"><b>Como cobrar</b><span>+ como divulgar</span></div>
+        </div>
+
+        <div class="trust-inline">
+          <span class="trust-pill">✓ PIX Seguro</span>
+          <span class="trust-pill">✓ Acesso Imediato</span>
+          <span class="trust-pill">✓ Garantia 7 Dias</span>
+        </div>
+
+        <div class="hero-cta-wrap">
+          <a href="#planos" class="btn btn-primary">Quero os vestidos + o método de venda</a>
+          <p class="hero-btn-sub">↓ a partir de R$19,90 · Acesso imediato</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== 4. NÃO É GRÁFICO, NÃO É PDF — SÃO VIDEOAULAS ===== -->
+  <section class="section-video" aria-labelledby="video-title">
+    <div class="wrap center">
+      <div class="reveal">
+        <div class="video-tag">▶ TUDO EM VIDEOAULA</div>
+        <h2 class="section-title" id="video-title">Não é gráfico. Não é PDF. <span style="color: rgb(142, 43, 74);">São videoaulas.</span></h2>
+        <p class="section-sub"><strong>Cada vestido é ensinado em vídeo, do primeiro ponto ao acabamento.</strong> Você vê cada movimento da agulha na tela, sem adivinhar e sem desmanchar a peça cinco vezes.</p>
+      </div>
+
+      <div class="feature-trio reveal">
+        <div class="feature"><i>👀</i><div><b>Visão real e sem cortes</b><span>A câmera acompanha as mãos em cada detalhe. Você não precisa adivinhar onde o fio entra: você vê acontecendo.</span></div></div>
+        <div class="feature"><i>🔁</i><div><b>No seu tempo, sem pressão</b><span>Pause, volte e repita o ponto quantas vezes precisar. Você dita o ritmo da aula.</span></div></div>
+        <div class="feature"><i>📱</i><div><b>Na palma da mão</b><span>Acesse do celular, tablet ou computador. Escolha o vestido e comece onde estiver.</span></div></div>
+      </div>
+
+      <div class="video-cards">
+
+        <!-- Card 1 -->
+        <div class="video-card reveal">
+          <video data-src="https://www.dropbox.com/scl/fi/5fi1tym50noy75zyaa2ue/copy_F8B91E28-D672-4A9A-835C-C8E5E2DB0086.MOV?rlkey=r2kv7hknpkvda24uei694g263&amp;raw=1" poster="assets/poster-biquini.webp" class="video-card-video" muted="" loop="" playsinline="" preload="none" aria-hidden="true"></video>
+          <div class="video-card-info">
+            <span class="video-card-label">▶ VIDEOAULA COMPLETA</span>
+            <p class="video-card-title">Vestido Rendado Lilás</p>
+            <p class="video-card-meta">Do primeiro ponto ao acabamento, em vídeo</p>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="video-card reveal">
+          <video data-src="https://www.dropbox.com/scl/fi/03dth0nm8iwm342psui7z/copy_B380F694-6DD9-40DE-A6E4-843C67579A42.MOV?rlkey=rp1mjglg0drzusn3eznf9xmj2&amp;raw=1" poster="assets/poster-bolsa.webp" class="video-card-video" muted="" loop="" playsinline="" preload="none" aria-hidden="true"></video>
+          <div class="video-card-info">
+            <span class="video-card-label">▶ VIDEOAULA COMPLETA</span>
+            <p class="video-card-title">Vestido Off-White Texturizado</p>
+            <p class="video-card-meta">Do primeiro ponto ao acabamento, em vídeo</p>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="video-card reveal">
+          <video data-src="https://www.dropbox.com/scl/fi/0933tdfwil4d2iev708fc/copy_76108472-657B-4AD4-966A-D6472FF82E87.MOV?rlkey=vn3mqeeip3de7ftz3219eqv7f&amp;raw=1" poster="assets/poster-vestido.webp" class="video-card-video" muted="" loop="" playsinline="" preload="none" aria-hidden="true"></video>
+          <div class="video-card-info">
+            <span class="video-card-label">▶ VIDEOAULA COMPLETA</span>
+            <p class="video-card-title">Vestido Midi com Fenda Verão</p>
+            <p class="video-card-meta">Do primeiro ponto ao acabamento, em vídeo</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 4b. MÉTODO DE VENDA (novo) ===== -->
+  <section class="section-vender" aria-labelledby="vender-title">
+    <div class="wrap center">
+      <div class="reveal">
+        <div class="video-tag">💰 MÉTODO DE VENDA</div>
+        <h2 class="section-title" id="vender-title">E não para no vestido pronto: <span style="color: rgb(142, 43, 74);">você aprende a vender.</span></h2>
+        <p class="section-sub vender-sub">Com o método Venda certa, você já faz sua primeira peça e já vende no mesmo dia no seu WhatsApp!</p>
+      </div>
+
+      <div class="feature-trio reveal">
+        <div class="feature"><i>🧮</i><div><b>Quanto cobrar</b><span>O preço certo de cada vestido, somando linha e horas de trabalho.</span></div></div>
+        <div class="feature"><i>💬</i><div><b>O que responder</b><span>O que falar quando a cliente diz que tá caro, e como receber uma parte antes de começar.</span></div></div>
+        <div class="feature"><i>📸</i><div><b>O que postar</b><span>Como fotografar o vestido, o que escrever no status e mensagens prontas pra quem responder. Sem live e sem mostrar o rosto.</span></div></div>
+      </div>
+
+      <div class="vender-catalogo reveal">
+        <span class="vender-catalogo-ico" aria-hidden="true">📲</span>
+        <div>
+          <span class="vender-catalogo-tag">Exclusivo do Plano Completo</span>
+          <b>Catálogo fácil</b>
+          <span>Com um toque, você manda um catálogo de vestidos com o seu nome pro WhatsApp da cliente. Ela escolhe o modelo, toca em "Quero este" e já te chama.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 5. CATEGORIAS ===== -->
+  <section class="section-categories" aria-labelledby="cat-title">
+
+    <div class="wrap section-header center reveal">
+      <span class="eyebrow">O QUE VOCÊ VAI APRENDER</span>
+      <h2 class="section-title" id="cat-title">Veja o que você <em>vai aprender a fazer</em></h2>
+      <p class="section-sub"><strong>Vestidos que a cliente procura e paga bem</strong>, ensinados em vídeo do primeiro ponto ao acabamento. E, no Plano Completo, ainda vêm os bônus.</p>
+      <div class="cat-chips">
+        <span class="cat-chip is-new">👗 Vestidos em videoaula</span>
+        <span class="cat-chip is-bonus">🎁 Bônus: biquínis, bolsas, infantil e bonés</span>
+      </div>
+    </div>
+
+    <!-- CARROSSEL 1 — Vestidos (destaque) -->
+    <span class="carousel-category-label carousel-label-destaque">👗 Vestidos <span class="tag">Videoaula completa</span></span>
+    <div class="carousel-wrapper carousel-destaque" role="group" aria-label="Modelos de vestidos de crochê">
+      <div class="carousel-track" data-clone-loop="">
+        <div class="carousel-item"><img src="assets/images/vestido-01.webp" alt="Vestido longo de crochê off-white com babados" width="240" height="430" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+        <div class="carousel-item"><img src="assets/images/vestido-02.webp" alt="Vestido de crochê marrom com babado assimétrico" width="240" height="430" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+        <div class="carousel-item"><img src="assets/images/vestido-04.webp" alt="Vestido de crochê azul rendado com babado" width="240" height="430" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+        <div class="carousel-item"><img src="assets/images/vestido-07.webp" alt="Vestido longo de crochê verde-água com fenda" width="240" height="420" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+        <div class="carousel-item"><img src="assets/images/vestido-08.webp" alt="Vestido de crochê off-white com lacinhos pretos" width="240" height="420" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+        <div class="carousel-item"><img src="assets/images/vestido-09.webp" alt="Vestido de crochê creme drapeado com fivela" width="240" height="430" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+        <div class="carousel-item"><img src="assets/images/vestido-10.webp" alt="Vestido longo de crochê vinho de alcinha" width="240" height="420" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+        <div class="carousel-item"><img src="assets/images/vestido-06.webp" alt="Vestido de crochê com squares preto e creme" width="240" height="420" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+        <div class="carousel-item"><img src="assets/images/vestido-05.webp" alt="Saída longa de crochê colorida" width="240" height="420" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+        <div class="carousel-item"><img src="assets/images/vestido-03.webp" alt="Conjunto de crochê off-white com flor" width="240" height="420" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+      </div>
+    </div>
+
+    <!-- GRUPO BÔNUS -->
+    <div class="bonus-grupo-titulo"><span>🎁 Bônus</span><small>incluídos no Plano Completo</small></div>
+
+    <!-- CARROSSEL 2 — Bônus: Biquínis & Cropped -->
+    <span class="carousel-category-label">👙 Biquínis &amp; Cropped <span class="tag gold">Bônus</span></span>
+    <div class="carousel-wrapper" role="group" aria-label="Bônus: biquínis e cropped">
+      <div class="carousel-track reverse" data-clone-loop="">
+        <div class="carousel-item"><img src="assets/images/biquini-01.webp" alt="Biquíni de crochê, modelo 1" width="240" height="360" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+        <div class="carousel-item"><img src="assets/images/biquini-02.webp" alt="Biquíni de crochê, modelo 2" width="240" height="420" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+        <div class="carousel-item"><img src="assets/images/biquini-03.webp" alt="Biquíni de crochê, modelo 3" width="240" height="360" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+        <div class="carousel-item"><img src="assets/images/biquini-04.webp" alt="Biquíni de crochê, modelo 4" width="256" height="320" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+        <div class="carousel-item"><img src="assets/images/biquini-05.webp" alt="Biquíni de crochê, modelo 5" width="240" height="360" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+        <div class="carousel-item"><img src="assets/images/biquini-06.webp" alt="Biquíni de crochê, modelo 6" width="288" height="320" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+        <div class="carousel-item"><img src="assets/images/biquini-07.webp" alt="Biquíni de crochê, modelo 7" width="240" height="430" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+        <div class="carousel-item"><img src="assets/images/biquini-08.webp" alt="Biquíni de crochê, modelo 8" width="266" height="320" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+        <div class="carousel-item"><img src="assets/images/biquini-09.webp" alt="Biquíni de crochê, modelo 9" width="240" height="430" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+        <div class="carousel-item"><img src="assets/images/biquini-10.webp" alt="Biquíni de crochê, modelo 10" width="240" height="360" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+      </div>
+    </div>
+
+    <!-- CARROSSEL 3 — Bônus: Bolsas -->
+    <span class="carousel-category-label">👜 Bolsas <span class="tag gold">Bônus</span></span>
+    <div class="carousel-wrapper" role="group" aria-label="Bônus: bolsas de crochê">
+      <div class="carousel-track" data-clone-loop="">
+        <div class="carousel-item"><img src="assets/images/bolsa-01.webp" alt="Bolsa de crochê, modelo 1" width="240" height="373" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+        <div class="carousel-item"><img src="assets/images/bolsa-02.webp" alt="Bolsa de crochê, modelo 2" width="240" height="360" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+        <div class="carousel-item"><img src="assets/images/bolsa-03.webp" alt="Bolsa de crochê, modelo 3" width="240" height="360" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+        <div class="carousel-item"><img src="assets/images/bolsa-04.webp" alt="Bolsa de crochê, modelo 4" width="240" height="360" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+        <div class="carousel-item"><img src="assets/images/bolsa-05.webp" alt="Bolsa de crochê, modelo 5" width="240" height="320" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+        <div class="carousel-item"><img src="assets/images/bolsa-06.webp" alt="Bolsa de crochê, modelo 6" width="240" height="427" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+        <div class="carousel-item"><img src="assets/images/bolsa-07.webp" alt="Bolsa de crochê, modelo 7" width="240" height="320" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+        <div class="carousel-item"><img src="assets/images/bolsa-08.webp" alt="Bolsa de crochê, modelo 8" width="240" height="347" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+        <div class="carousel-item"><img src="assets/images/bolsa-09.webp" alt="Bolsa de crochê, modelo 9" width="240" height="320" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+        <div class="carousel-item"><img src="assets/images/bolsa-10.webp" alt="Bolsa de crochê, modelo 10" width="241" height="320" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+      </div>
+    </div>
+
+    <!-- CARROSSEL 4 — Bônus: Moda Infantil -->
+    <span class="carousel-category-label">🧸 Moda Infantil <span class="tag gold">Bônus</span></span>
+    <div class="carousel-wrapper" role="group" aria-label="Bônus: moda infantil em crochê">
+      <div class="carousel-track reverse" data-clone-loop="">
+        <div class="carousel-item"><img src="assets/images/infantil-01.webp" alt="Vestido infantil de crochê branco e vermelho" width="360" height="640" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+        <div class="carousel-item"><img src="assets/images/infantil-02.webp" alt="Conjunto infantil de crochê branco" width="360" height="640" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+        <div class="carousel-item"><img src="assets/images/infantil-03.webp" alt="Vestido infantil de crochê com squares" width="360" height="640" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+        <div class="carousel-item"><img src="assets/images/infantil-04.webp" alt="Vestido infantil de crochê com asa de borboleta" width="360" height="640" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+        <div class="carousel-item"><img src="assets/images/infantil-05.webp" alt="Vestido infantil de crochê amarelo" width="360" height="548" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+        <div class="carousel-item"><img src="assets/images/infantil-06.webp" alt="Vestido infantil de crochê verde" width="360" height="640" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+        <div class="carousel-item"><img src="assets/images/infantil-07.webp" alt="Vestido infantil de crochê laranja" width="360" height="640" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+        <div class="carousel-item"><img src="assets/images/infantil-08.webp" alt="Conjunto infantil de crochê amarelo" width="360" height="542" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+        <div class="carousel-item"><img src="assets/images/infantil-09.webp" alt="Vestido infantil de crochê vermelho com babado" width="360" height="640" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+        <div class="carousel-item"><img src="assets/images/infantil-10.webp" alt="Macaquinho infantil de crochê off-white" width="360" height="640" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+        <div class="carousel-item"><img src="assets/images/infantil-11.webp" alt="Vestido infantil de crochê laranja e rosa" width="360" height="640" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+        <div class="carousel-item"><img src="assets/images/infantil-12.webp" alt="Conjunto infantil de crochê com flores coloridas" width="360" height="640" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+        <div class="carousel-item"><img src="assets/images/infantil-13.webp" alt="Vestido infantil de crochê marrom" width="360" height="640" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+        <div class="carousel-item"><img src="assets/images/infantil-14.webp" alt="Vestido infantil de crochê amarelo com alças" width="360" height="640" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+      </div>
+    </div>
+
+    <!-- CARROSSEL 5 — Bônus: Bonés -->
+    <span class="carousel-category-label">🧢 Bonés <span class="tag gold">Bônus</span></span>
+    <div class="carousel-wrapper" role="group" aria-label="Bônus: bonés de crochê">
+      <div class="carousel-track" data-clone-loop="">
+        <div class="carousel-item"><img src="assets/images/bone-01.webp" alt="Boné de crochê de girassóis" width="360" height="488" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+        <div class="carousel-item"><img src="assets/images/bone-02.webp" alt="Boné de crochê com flores coloridas" width="360" height="592" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+        <div class="carousel-item"><img src="assets/images/bone-03.webp" alt="Boné de crochê verde com abas" width="360" height="494" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+        <div class="carousel-item"><img src="assets/images/bone-04.webp" alt="Touca de crochê verde com pingentes" width="360" height="569" loading="lazy" decoding="async"><span class="carousel-video-badge">▶ VIDEOAULA</span></div>
+      </div>
+    </div>
+
+    <!-- Card final -->
+    <div class="cat-final-card reveal">
+      <h3>Fazer e vender</h3>
+      <p><strong>Você aprende o vestido em vídeo, do primeiro ao último ponto</strong>, e sai sabendo quanto cobrar e o que postar para ele virar venda.</p>
+      <a href="#planos" class="cat-final-btn">QUERO OS VESTIDOS + O MÉTODO →</a>
+    </div>
+
+  </section>
+
+  <!-- ===== 3. A DOR: crochê lindo que não vende ===== -->
+  <section class="section-pain" aria-labelledby="pain-title">
+    <div class="wrap center">
+      <div class="reveal">
+        <span class="eyebrow">ANTES DE DECIDIR</span>
+        <h2 class="section-title" id="pain-title" data-ed="eq06l3y">Seu crochê é lindo. <span style="color: rgb(232, 199, 208);">Então por que ele não vende?</span></h2>
+      </div>
+
+      <div class="pain-list reveal">
+        <div class="pain-item"><span class="pain-x" aria-hidden="true">✕</span><p>Posta no status, chove "que lindo"… <strong>e ninguém pergunta o preço.</strong></p></div>
+        <div class="pain-item"><span class="pain-x" aria-hidden="true">✕</span><p>Tem um guarda-roupa de peças <strong>que você jurou que iam vender.</strong></p></div>
+        <div class="pain-item"><span class="pain-x" aria-hidden="true">✕</span><p>Cobrou o justo, a cliente achou caro, <strong>e você abaixou o preço.</strong></p></div>
+        <div class="pain-item"><span class="pain-x" aria-hidden="true">✕</span><p>A cliente mandou a foto de um vestido <strong>e você passou a noite desmanchando.</strong></p></div>
+      </div>
+
+      <div class="promise reveal">
+        <div class="promise-seal" aria-hidden="true">✓</div>
+        <h3>Aqui é diferente: você aprende <em>os vestidos que a cliente procura</em> e o jeito certo de cobrar e divulgar cada um.</h3>
+        <p>Cada vestido é ensinado em vídeo, do primeiro ao último ponto, no seu ritmo. Se não gostar, tem 7 dias para pedir o dinheiro de volta.</p>
+        <div class="promise-check">
+          <span>✓ Vestidos em videoaula</span>
+          <span>✓ Como cobrar e divulgar</span>
+          <span>✓ Garantia de 7 dias</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 6. PARA QUEM É ===== -->
+  <section class="section-forwhom" aria-labelledby="forwhom-title">
+    <div class="wrap">
+      <div class="center reveal">
+        <span class="eyebrow">PARA QUEM É</span>
+        <h2 class="section-title" id="forwhom-title">Esse acesso é pra você que…</h2>
+      </div>
+
+      <div class="forwhom-cards">
+        <div class="forwhom-card reveal">
+          <span class="forwhom-icon" aria-hidden="true">🧶</span>
+          <div>
+            <p class="forwhom-title">Já faz crochê e não consegue vender</p>
+            <p class="forwhom-desc">Você já sabe fazer. Aqui aprende os vestidos que a cliente procura e como transformar "que lindo" em pedido.</p>
+          </div>
+        </div>
+
+        <div class="forwhom-card reveal">
+          <span class="forwhom-icon" aria-hidden="true">💸</span>
+          <div>
+            <p class="forwhom-title">Vende barato e sente que trabalha de graça</p>
+            <p class="forwhom-desc" data-ed="e3b4vcn">Aprenda a somar linha e horas de trabalho e a cobrar o preço certo em cada vestido.</p>
+          </div>
+        </div>
+
+        <div class="forwhom-card reveal">
+          <span class="forwhom-icon" aria-hidden="true">👗</span>
+          <div>
+            <p class="forwhom-title">Faz tapete e pano de prato e quer uma peça de valor</p>
+            <p class="forwhom-desc">Dê o próximo passo com vestidos em videoaula, do primeiro ponto ao acabamento.</p>
+          </div>
+        </div>
+
+        <div class="forwhom-card reveal">
+          <span class="forwhom-icon" aria-hidden="true">📱</span>
+          <div>
+            <p class="forwhom-title">Tem vergonha de aparecer e quer vender pelo status</p>
+            <p class="forwhom-desc">Sem live e sem mostrar o rosto: o foco é a foto do vestido e o que escrever no status.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-cta-wrap section-cta reveal">
+        <a href="#plano-completo" class="btn btn-primary">QUERO MEU ACESSO AGORA</a>
+        <p class="hero-btn-sub">Acesso imediato via PIX · Garantia de 7 dias</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 7. CONHEÇA SUA MENTORA (foto grande + "eco" desfocado no fundo) ===== -->
+  <section class="section-expert" id="mentora" aria-labelledby="expert-nome">
+    <div class="wrap expert reveal">
+      <figure class="expert-foto-wrap">
+        <img src="assets/images/expert-karla-retrato-720.webp" srcset="assets/images/expert-karla-retrato-480.webp 480w, assets/images/expert-karla-retrato-720.webp 720w" sizes="(max-width: 768px) 80vw, 440px" alt="Foto da Karla Braga sorrindo, segurando novelos e agulhas de crochê" width="720" height="964" loading="lazy" decoding="async" class="expert-foto">
+      </figure>
+      <div class="expert-texto">
+        <span class="expert-rotulo">Conheça sua mentora</span>
+        <h2 class="expert-nome" id="expert-nome">Karla Braga</h2>
+        <ul class="expert-cred">
+          <li>Crocheteira há 10 anos</li>
+          <li>+1.000 vestidos vendidos</li>
+          <li>+300 alunas</li>
+        </ul>
+        <p class="expert-frase">Eu não nasci sabendo crochê. Aprendi sozinha, errei muito, e hoje ensino mulheres a transformar linha em renda de verdade.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 7b. DEPOIMENTOS E PROVA ===== -->
+  <section class="section-testimonials" aria-labelledby="test-title">
+    <div class="wrap inner reveal">
+      <span class="eyebrow">VEJA NOSSAS ALUNAS</span>
+      <h2 class="section-title" id="test-title">Alunas que estão vendendo vestido de verdade</h2>
+
+      <div class="prova-numeros">
+        <div class="prova-num"><b>+300</b><span>alunas</span></div>
+        <span class="prova-div" aria-hidden="true"></span>
+        <div class="prova-num"><b>R$ 2.570</b><span>média por mês que as alunas faturam com crochê</span></div>
+      </div>
+      <p class="prova-nota">Média relatada pelas alunas.</p>
+    </div>
+
+    <!-- TODO: trocar estes prints pelos depoimentos das alunas da Karla (mesmo formato: iPhone sem fundo, 560x995, .webp). -->
+    <div class="testimonial-wrapper">
+      <div class="testimonials-track" role="group" aria-label="Depoimentos de alunas" data-clone-loop="">
+        <div class="testimonial-card"><img src="assets/images/depoimento-01-iphone.webp" alt="Depoimento de aluna" width="560" height="995" loading="lazy" decoding="async"></div>
+        <div class="testimonial-card"><img src="assets/images/depoimento-02-iphone.webp" alt="Depoimento de aluna" width="560" height="995" loading="lazy" decoding="async"></div>
+        <div class="testimonial-card"><img src="assets/images/depoimento-03-iphone.webp" alt="Depoimento de aluna" width="560" height="995" loading="lazy" decoding="async"></div>
+        <div class="testimonial-card"><img src="assets/images/depoimento-04-iphone.webp" alt="Depoimento de aluna" width="560" height="995" loading="lazy" decoding="async"></div>
+        <div class="testimonial-card"><img src="assets/images/depoimento-05-iphone.webp" alt="Depoimento de aluna" width="560" height="995" loading="lazy" decoding="async"></div>
+        <div class="testimonial-card"><img src="assets/images/depoimento-06-iphone.webp" alt="Depoimento de aluna" width="560" height="995" loading="lazy" decoding="async"></div>
+      </div>
+    </div>
+
+    <div class="stars-bar">
+      <div class="stars" aria-hidden="true">★★★★★</div>
+      <p>+300 alunas satisfeitas</p>
+    </div>
+
+  </section>
+
+
+  <!-- ===== 9. PREÇOS ===== -->
+  <section class="section-pricing" id="planos" aria-labelledby="pricing-title">
+    <div class="wrap">
+      <div class="center reveal">
+        <span class="eyebrow" data-ed="exy313l">ESCOLHA SEU PLANO</span>
+        <h2 class="section-title" id="pricing-title">Acesso agora, por muito menos do que vale</h2>
+        <p class="section-sub"><strong>Acesso imediato após o pagamento via PIX</strong></p>
+      </div>
+
+      <div class="plans">
+        <!-- Plano Básico (âncora visual) -->
+        <div class="plan-basic reveal" role="group" aria-label="Plano Básico">
+          <p class="plan-label">PLANO BÁSICO</p>
+          <h3 class="plan-name">Só os vestidos</h3>
+          <div class="plan-price-amount">R$19,90</div>
+          <p class="plan-price-period">pagamento único · acesso por 12 meses</p>
+
+          <ul class="plan-features">
+            <li><span class="feat-check">✓</span> <span class="feat-text-muted">Vestidos em videoaula, do início ao fim</span></li>
+            <li><span class="feat-check">✓</span> <span class="feat-text-muted">Acesso por 12 meses</span></li>
+            <li><span class="feat-cross">✗</span> <span class="feat-text-cross">Material de como cobrar</span></li>
+            <li><span class="feat-cross">✗</span> <span class="feat-text-cross">Material de como divulgar</span></li>
+            <li><span class="feat-cross">✗</span> <span class="feat-text-cross">Catálogo fácil para WhatsApp</span></li>
+            <li><span class="feat-cross">✗</span> <span class="feat-text-cross">Bônus</span></li>
+            <li><span class="feat-cross">✗</span> <span class="feat-text-cross">Acesso vitalício</span></li>
+          </ul>
+
+          <a href="https://pay.cakto.com.br/keqgoxm_549373" id="btn-plano-basico" class="btn btn-secondary">Quero só os vestidos</a>
+        </div>
+
+        <!-- Plano Completo (DESTAQUE) -->
+        <div class="plan-complete-wrap reveal" id="plano-completo" role="group" aria-label="Plano Completo — mais escolhido">
+          <div style="text-align:center;"><span class="plan-badge-top">⭐ MAIS ESCOLHIDO</span></div>
+          <div class="plan-complete">
+            <p class="plan-label">PLANO COMPLETO</p>
+            <h3 class="plan-name">+250 Vestidos + Método Venda certa</h3>
+
+            <!-- TODO: confirmar o preço "de" (riscado), definido em PRECO_DE no site.config.json. -->
+            <p class="plan-price-original">de R$97,90</p>
+            <div class="plan-price-amount">R$37,90</div>
+            <p class="plan-price-period" style="margin-bottom:0;">pagamento único</p>
+            <p class="plan-valor-linha">Um único vestido vendido paga esse acesso 10x.</p>
+            <span class="plan-lifetime-badge">✓ Acesso VITALÍCIO</span>
+
+            <ul class="plan-features">
+              <li><span class="feat-check-primary">✓</span> <span><strong>250 vestidos</strong> em videoaula, do início ao fim</span></li>
+              <li><span class="feat-check-primary">✓</span> <span><strong>Material completo de como cobrar</strong>, com o guia de precificação</span></li>
+              <li><span class="feat-check-primary">✓</span> <span><strong>Material completo de como divulgar</strong></span></li>
+              <li><span class="feat-check-primary">✓</span> <span><strong>Catálogo fácil:</strong> envie seus vestidos pro WhatsApp da cliente em um toque</span></li>
+              <li><span class="feat-check-primary">✓</span> <span>Todos os bônus abaixo</span></li>
+              <li><span class="feat-check-primary">✓</span> <span>Acesso <strong>vitalício</strong></span></li>
+              <li><span class="feat-check-primary">✓</span> <span><strong>Grupo VIP</strong> exclusivo no WhatsApp</span></li>
+              <li><span class="feat-check-primary">✓</span> <span><strong>Suporte direto</strong> via WhatsApp</span></li>
+            </ul>
+
+            <!-- Stack de Bônus (lista e valores vêm do site.config.json → BONUS) -->
+            <div class="bonus-box" role="group" aria-label="Bônus inclusos gratuitamente">
+              <p class="bonus-box-title">🎁 BÔNUS EXCLUSIVOS — INCLUSO GRÁTIS</p>
+
+              <div class="bonus-line"><span>👙 Biquínis e cropped em videoaula</span><span class="bonus-value">R$37</span></div>
+              <div class="bonus-line"><span>👜 Bolsas em videoaula</span><span class="bonus-value">R$37</span></div>
+              <div class="bonus-line"><span>🧸 Moda infantil em videoaula</span><span class="bonus-value">R$37</span></div>
+              <div class="bonus-line"><span>🧢 Bonés em videoaula</span><span class="bonus-value">R$27</span></div>
+              <div class="bonus-line"><span>📸 Pack de 40 fotos para divulgar no status</span><span class="bonus-value">R$27</span></div>
+              <div class="bonus-line"><span>📋 Checklist de materiais e fornecedores</span><span class="bonus-value">R$27</span></div>
+
+              <div class="bonus-total">
+                <span class="bonus-total-label">Total em bônus que você leva <strong>HOJE</strong>:</span>
+                <span class="bonus-total-value">GRÁTIS</span>
+              </div>
+            </div>
+
+            <a href="https://pay.cakto.com.br/3fdujbe_549393" id="btn-plano-completo" class="btn btn-primary btn-plano">QUERO O PLANO COMPLETO AGORA</a>
+            <p class="plan-cta-sub"><strong>Acesso imediato via PIX · Garantia de 7 dias</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 8. GARANTIA ===== -->
+  <section class="section-guarantee" aria-labelledby="guarantee-title">
+    <div class="wrap reveal">
+      <span class="guarantee-shield" aria-hidden="true">🛡️</span>
+      <h2 id="guarantee-title">Garantia Total de 7 Dias</h2>
+      <p>Se por qualquer motivo você não ficar satisfeita, basta nos enviar uma mensagem em até 7 dias e devolvemos 100% do seu dinheiro. Sem perguntas, sem burocracia.</p>
+      <span class="guarantee-sub">Você não tem nada a perder. O risco é todo nosso.</span>
+    </div>
+  </section>
+
+  <!-- ===== 10. FAQ ===== -->
+  <section class="section-faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <h2 class="section-title reveal" id="faq-title">Perguntas Frequentes</h2>
+
+      <div class="faq-list" role="list">
+
+        <div class="faq-item" role="listitem">
+          <button type="button" class="faq-question" id="faq1-q" aria-expanded="false" aria-controls="faq1">
+            Quais vestidos vou aprender?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer" id="faq1" role="region" aria-labelledby="faq1-q">
+            <!-- TODO: resposta (tipos de vestido: longos, midi, curtos, de festa etc.). -->
+            <p class="faq-answer-inner"><span class="todo">[TODO: quais vestidos vêm no curso]</span></p>
+          </div>
+        </div>
+
+        <div class="faq-item" role="listitem">
+          <button type="button" class="faq-question" id="faq2-q" aria-expanded="false" aria-controls="faq2">
+            Isso é golpe? Como sei que é seguro?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer" id="faq2" role="region" aria-labelledby="faq2-q">
+            <p class="faq-answer-inner">Não. Após o pagamento via PIX, você recebe o acesso na mesma hora por e-mail e WhatsApp. E tem garantia de 7 dias: se não gostar, devolvemos tudo. Já são mais de 300 alunas.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" role="listitem">
+          <button type="button" class="faq-question" id="faq3-q" aria-expanded="false" aria-controls="faq3">
+            É videoaula ou é gráfico?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer" id="faq3" role="region" aria-labelledby="faq3-q">
+            <p class="faq-answer-inner">São videoaulas. Cada vestido é um vídeo completo, filmado do primeiro ponto ao acabamento. Você vê cada ponto sendo feito, sem gráfico para decifrar.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" role="listitem">
+          <button type="button" class="faq-question" id="faq4-q" aria-expanded="false" aria-controls="faq4">
+            O material ensina mesmo a cobrar e divulgar?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer" id="faq4" role="region" aria-labelledby="faq4-q">
+            <p class="faq-answer-inner">Sim: quanto cobrar em cada vestido, o que responder quando acham caro, como fotografar e o que postar no status, com mensagens prontas.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" role="listitem">
+          <button type="button" class="faq-question" id="faq5-q" aria-expanded="false" aria-controls="faq5">
+            Sou lenta. Vou conseguir?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer" id="faq5" role="region" aria-labelledby="faq5-q">
+            <p class="faq-answer-inner">As aulas são em vídeo: você pausa, volta e faz no seu ritmo. E vendendo por catálogo, você combina o prazo antes de começar.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" role="listitem">
+          <button type="button" class="faq-question" id="faq6-q" aria-expanded="false" aria-controls="faq6">
+            Na minha cidade ninguém compra crochê.
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer" id="faq6" role="region" aria-labelledby="faq6-q">
+            <p class="faq-answer-inner">Vestido é peça de ocasião: a cliente procura. E o material mostra como divulgar pelo status e pelo WhatsApp, onde já estão as suas clientes.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" role="listitem">
+          <button type="button" class="faq-question" id="faq7-q" aria-expanded="false" aria-controls="faq7">
+            Tenho vergonha de aparecer.
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer" id="faq7" role="region" aria-labelledby="faq7-q">
+            <p class="faq-answer-inner">Você não precisa fazer live nem mostrar o rosto. O foco é a foto do vestido e o que escrever no status.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" role="listitem">
+          <button type="button" class="faq-question" id="faq8-q" aria-expanded="false" aria-controls="faq8">
+            Por quanto tempo tenho acesso?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer" id="faq8" role="region" aria-labelledby="faq8-q">
+            <p class="faq-answer-inner">No Plano Básico, o acesso é por 12 meses. No Plano Completo, o acesso é vitalício.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" role="listitem">
+          <button type="button" class="faq-question" id="faq9-q" aria-expanded="false" aria-controls="faq9">
+            Como vou receber o acesso?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer" id="faq9" role="region" aria-labelledby="faq9-q">
+            <p class="faq-answer-inner">Após o pagamento via PIX ser confirmado (geralmente em menos de 1 minuto), você recebe o link de acesso direto no seu WhatsApp e e-mail. É imediato.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" role="listitem">
+          <button type="button" class="faq-question" id="faq10-q" aria-expanded="false" aria-controls="faq10">
+            E se eu não gostar?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer" id="faq10" role="region" aria-labelledby="faq10-q">
+            <p class="faq-answer-inner">Você tem 7 dias para pedir reembolso total. Sem perguntas, sem burocracia. Basta nos enviar uma mensagem.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 11. CTA FINAL ===== -->
+  <section class="section-final-cta" aria-labelledby="final-cta-title">
+    <div class="wrap reveal">
+      <h2 id="final-cta-title">Seu crochê já é lindo. Falta ele virar venda.</h2>
+      <p>Aprenda os vestidos que a cliente procura, em videoaula do início ao fim, e o jeito certo de cobrar e divulgar cada um.</p>
+
+      <a href="https://pay.cakto.com.br/3fdujbe_549393" id="btn-final-cta" class="final-cta-btn">QUERO ACESSO AGORA</a>
+      <p class="final-preco">Plano Completo por R$37,90 · ou só os vestidos por R$19,90</p>
+
+      <div class="final-trust-row">
+        <span class="final-trust-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+          PIX
+        </span>
+        <span class="final-trust-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          Garantia 7 dias
+        </span>
+        <span class="final-trust-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          Acesso Imediato
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 12. FOOTER ===== -->
+  <footer class="footer" role="contentinfo">
+    <p class="footer-logo">Karla Braga · Vestidos em videoaula</p>
+    <p class="footer-copyright">© 2026 Karla Braga. Todos os direitos reservados.</p>
+
+    <nav class="footer-links" aria-label="Links legais">
+      <a href="politica-de-privacidade.html">Política de Privacidade</a>
+      <!-- TODO: criar a página de Termos de Uso (hoje o link não leva a lugar nenhum). -->
+      <a href="#termos-pendente">Termos de Uso</a>
+    </nav>
+
+    <span class="footer-security">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+      Pagamento 100% seguro via PIX
+    </span>
+  </footer>
+
+  <!-- ===== CTA FIXO MOBILE ===== -->
+  <div class="sticky-cta" id="sticky-cta" aria-hidden="true">
+    <div class="sc-text"><b>Vestidos em videoaula + método de venda</b><span>a partir de R$19,90</span></div>
+    <a href="#plano-completo" tabindex="-1">Quero acesso</a>
+  </div>
+
+  <!-- ===== POPUP — quem escolhe o Básico recebe a oferta do Completo com desconto. Sem botão de fechar (decisão do dono). ===== -->
+  <div id="upsell-overlay" class="upsell-overlay" role="dialog" aria-modal="true" aria-labelledby="upsell-titulo" aria-describedby="upsell-sub">
+    <div class="upsell-box">
+      <div class="upsell-selo">⚡ Oferta especial — só aparece uma vez</div>
+      <h2 class="upsell-titulo" id="upsell-titulo">Espera! Antes de continuar…</h2>
+      <p class="upsell-sub" id="upsell-sub">Por apenas <strong>R$8,00 a mais</strong> você leva o método completo de cobrar e divulgar, todos os bônus e acesso vitalício.</p>
+
+      <div class="upsell-comparar">
+        <div class="upsell-linha"><span>Só os vestidos (sua escolha)</span><span>R$19,90</span></div>
+        <div class="upsell-linha upsell-linha-forte"><span>✅ Completo + bônus</span><span>R$27,90</span></div>
+      </div>
+
+      <ul class="upsell-lista">
+        <li>✅ <strong>250 vestidos</strong> em videoaula</li>
+        <li>✅ Como cobrar + como divulgar</li>
+        <li>✅ Catálogo fácil pro WhatsApp</li>
+        <li>✅ Bônus: biquínis, bolsas, infantil e bonés</li>
+        <li>✅ Acesso <strong>vitalício</strong> + grupo VIP</li>
+      </ul>
+
+      <div class="upsell-preco">
+        <span class="upsell-preco-de">de R$37,90</span>
+        <div class="upsell-preco-por">R$27,90</div>
+      </div>
+
+      <a href="https://pay.cakto.com.br/32vt7j5_522924" id="btn-upsell-yes" class="upsell-sim">✅ SIM! Quero o Completo por R$27,90<span>Garantia de 7 dias · Acesso imediato</span></a>
+      <a href="https://pay.cakto.com.br/keqgoxm_549373" id="btn-upsell-no" class="upsell-nao">Não, quero só os vestidos por R$19,90</a>
+    </div>
+  </div>
+
+  <script>
+    // ===== POPUP: o botão do Básico abre a oferta (o link do botão continua valendo se o JS falhar) =====
+    (function () {
+      var overlay = document.getElementById('upsell-overlay');
+      var btnBasico = document.getElementById('btn-plano-basico');
+      if (!overlay || !btnBasico) return;
+      btnBasico.addEventListener('click', function (e) {
+        e.preventDefault();
+        overlay.classList.add('aberto');
+        overlay.scrollTop = 0;
+        var bar = document.getElementById('sticky-cta');
+        if (bar) bar.classList.remove('show');
+        var sim = document.getElementById('btn-upsell-yes');
+        if (sim) sim.focus({ preventScroll: true });
+      });
+    })();
+
+    // ===== VÍDEOS: lazy-load real via IntersectionObserver (só carrega/dá play quando visível) =====
+    (function () {
+      var videos = document.querySelectorAll('video[data-src]');
+      if (!videos.length) return;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          var video = entry.target;
+          if (entry.isIntersecting) {
+            if (!video.src) { video.src = video.dataset.src; video.load(); }
+            video.play().catch(function () {});
+          } else {
+            video.pause();
+          }
+        });
+      }, { threshold: 0.25 });
+      videos.forEach(function (v) { io.observe(v); });
+    })();
+
+    // ===== CARROSSEIS INFINITOS: repete os itens até cobrir a tela e duplica (loop sem emenda) =====
+    (function () {
+      var vw = window.innerWidth;
+      var itemW = vw >= 1100 ? 188 : (vw >= 720 ? 168 : 128), gap = 10;
+      var halfNeeded = Math.max(vw, 800);
+      var tracks = document.querySelectorAll('[data-clone-loop]');
+      tracks.forEach(function (track) {
+        var originals = Array.prototype.slice.call(track.children);
+        if (!originals.length) return;
+        var isTestimonial = track.classList.contains('testimonials-track');
+        var w = isTestimonial ? (vw >= 720 ? 280 : vw * 0.74) : itemW;
+        var reps = Math.max(1, Math.ceil(halfNeeded / ((w + gap + 4) * originals.length)));
+        var frag = document.createDocumentFragment();
+        function add(src) {
+          var clone = src.cloneNode(true);
+          clone.setAttribute('aria-hidden', 'true');
+          var img = clone.querySelector('img');
+          if (img) img.setAttribute('alt', '');
+          frag.appendChild(clone);
+        }
+        for (var r = 1; r < reps; r++) originals.forEach(add);
+        var half = originals.concat(Array.prototype.slice.call(frag.children));
+        half.forEach(add);
+        track.appendChild(frag);
+      });
+    })();
+
+    // ===== SCROLL REVEAL =====
+    (function () {
+      var elements = document.querySelectorAll('.reveal');
+      if (!elements.length) return;
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+        });
+      }, { threshold: 0.08 });
+      elements.forEach(function (el) { observer.observe(el); });
+    })();
+
+    // ===== CTA FIXO (mobile): só aparece depois que a pessoa já viu a seção de preços e saiu dela =====
+    (function () {
+      var bar = document.getElementById('sticky-cta');
+      var plans = document.getElementById('planos');
+      var overlay = document.getElementById('upsell-overlay');
+      if (!bar || !plans || !('IntersectionObserver' in window)) return;
+      var seenPlans = false, plansIn = false;
+      new IntersectionObserver(function (e) {
+        plansIn = e[0].isIntersecting;
+        if (plansIn) seenPlans = true;
+        var popupAberto = overlay && overlay.classList.contains('aberto');
+        bar.classList.toggle('show', seenPlans && !plansIn && !popupAberto);
+      }, { threshold: 0.05 }).observe(plans);
+    })();
+
+    // ===== ROLAR ATÉ O PLANO COMPLETO, BEM ENQUADRADO =====
+    // Se o card (com o selo "MAIS ESCOLHIDO") cabe na tela, fica centralizado; se não cabe (celular),
+    // o topo do selo fica logo abaixo do topo da tela.
+    (function () {
+      var alvo = document.getElementById('plano-completo');
+      if (!alvo) return;
+      function topoReal(el) { var y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; }
+      function enquadrar(e) {
+        e.preventDefault();
+        alvo.classList.add('visible');
+        var telaH = window.innerHeight, cardH = alvo.offsetHeight, folga = window.innerWidth < 768 ? 12 : 24;
+        var y = topoReal(alvo) - (cardH <= telaH ? (telaH - cardH) / 2 : folga);
+        var suave = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        window.scrollTo({ top: Math.max(0, Math.round(y)), behavior: suave ? 'smooth' : 'auto' });
+      }
+      var links = document.querySelectorAll('a[href="#plano-completo"]');
+      for (var i = 0; i < links.length; i++) links[i].addEventListener('click', enquadrar);
+    })();
+
+    // ===== FAQ ACCORDION =====
+    (function () {
+      var questions = document.querySelectorAll('.faq-question');
+      questions.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var isOpen = btn.classList.contains('open');
+          var answer = document.getElementById(btn.getAttribute('aria-controls'));
+          questions.forEach(function (other) {
+            if (other !== btn) {
+              other.classList.remove('open');
+              other.setAttribute('aria-expanded', 'false');
+              var otherAnswer = document.getElementById(other.getAttribute('aria-controls'));
+              if (otherAnswer) otherAnswer.style.maxHeight = '0';
+            }
+          });
+          if (isOpen) {
+            btn.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); answer.style.maxHeight = '0';
+          } else {
+            btn.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); answer.style.maxHeight = answer.scrollHeight + 'px';
+          }
+        });
+      });
+    })();
+  </script>
+</body></html>
