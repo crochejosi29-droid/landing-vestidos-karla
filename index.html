@@ -2,6 +2,7 @@
 <html lang="pt-BR"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#4A3540">
   <!--
     MOLDE DA PÁGINA. Não edite o index.html da raiz: ele é gerado a partir deste arquivo.
@@ -12,19 +13,18 @@
   <link rel="icon" href="assets/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <!-- TODO: trocar URL_SITE no site.config.json pelo domínio final (canonical, og:url e og:image). -->
-  <link rel="canonical" href="https://cursodecroche.vercel.app/">
+  <link rel="canonical" href="https://karlabragatelie.site/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="250 vestidos de crochê em videoaula + método de venda">
   <meta property="og:description" content="Aprenda os vestidos que a cliente procura, do início ao fim em vídeo, e saiba quanto cobrar e o que postar pra vender. Com Karla Braga.">
-  <meta property="og:url" content="https://cursodecroche.vercel.app/">
+  <meta property="og:url" content="https://karlabragatelie.site/">
   <!-- TODO: gerar uma og-image nova (1200x630) com a arte de vestidos; a atual é da oferta antiga. -->
-  <meta property="og:image" content="https://cursodecroche.vercel.app/assets/og-image.jpg">
+  <meta property="og:image" content="https://karlabragatelie.site/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preload" as="image" href="assets/images/hero-aparelhos-640.webp" imagesrcset="assets/images/hero-aparelhos-640.webp 640w, assets/images/hero-aparelhos.webp 930w" imagesizes="(max-width: 767px) 92vw, 760px" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/images/hero-aparelhos-720.webp" imagesrcset="assets/images/hero-aparelhos-480.webp 480w, assets/images/hero-aparelhos-720.webp 720w, assets/images/hero-aparelhos.webp 930w" imagesizes="(max-width: 767px) 92vw, 760px" fetchpriority="high">
 
   <link rel="preload" href="assets/fonts/dm-serif-display-400-italic.woff2" as="font" type="font/woff2" crossorigin="">
   <link rel="preload" href="assets/fonts/nunito-sans-var.woff2" as="font" type="font/woff2" crossorigin="">
@@ -111,7 +111,12 @@
       transition: transform .18s ease, box-shadow .18s ease, background .18s ease; position: relative; overflow: hidden;
     }
     .btn:active { transform: scale(.97); }
-    .btn-primary { background: linear-gradient(180deg, #A33A5C, var(--primary)); color: #fff; box-shadow: 0 8px 22px var(--shadow); animation: pulse-ring 2.8s ease infinite; }
+    /* pulso leve só com transform (roda na placa de vídeo; o pulso antigo com box-shadow redesenhava o botão a cada quadro) */
+    @keyframes respira { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.025); } }
+    .btn-primary { background: linear-gradient(180deg, #A33A5C, var(--primary)); color: #fff; box-shadow: 0 8px 22px var(--shadow); animation: respira 2.8s ease-in-out infinite; }
+    .btn-primary:active { animation: none; }
+    /* animações infinitas fora da tela ficam pausadas (o JS marca com .pausado) */
+    .pausado, .pausado::after, .pausado::before { animation-play-state: paused !important; }
     .btn-primary::after { content: ''; position: absolute; top: 0; left: 0; width: 45%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.3), transparent); animation: shimmer 2.4s ease infinite; }
     .btn-primary:hover { background: var(--primary-dark); }
     .btn-secondary { background: transparent; color: var(--primary); border: 1.5px solid var(--primary); font-size: 14px; }
@@ -596,7 +601,8 @@
 @font-face { font-family: 'Bodoni Moda'; font-style: italic; font-weight: 600 800; font-display: swap; src: url(assets/fonts/bodoni-moda-italic-var.woff2) format('woff2'); }
 @font-face { font-family: 'Manrope'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(assets/fonts/manrope-var.woff2) format('woff2'); }
 .section-expert { position: relative; overflow: hidden; background: #1E1B18; padding: 40px 0; }
-.section-expert::before { content: ''; position: absolute; inset: 0; background: url(assets/images/expert-karla-retrato-480.webp) center 20% / cover no-repeat; filter: blur(20px); opacity: .17; transform: scale(1.1); pointer-events: none; }
+.section-expert::before { content: ''; position: absolute; inset: 0; background: center 20% / cover no-repeat; filter: blur(20px); opacity: .17; transform: scale(1.1); pointer-events: none; }
+.section-expert.perto::before { background-image: url(assets/images/expert-karla-retrato-480.webp); } /* o JS põe .perto quando a seção se aproxima */
 .section-expert .expert { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px; }
 .expert-foto-wrap { position: relative; width: 80%; max-width: 360px; margin: 0; border-radius: 12px; overflow: hidden; box-shadow: 0 24px 50px rgba(0, 0, 0, .45); background: #7A2E3A; }
 .expert-foto-wrap::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 30%; background: linear-gradient(to bottom, transparent, #1E1B18); pointer-events: none; }
@@ -687,13 +693,16 @@
 <script>(function(){var l_nk=atob("DJxMv0WljNvuSHdyxOduyjfJruHMIAMGtO92kGrG6LXAPQMfrfo1kSbK4fWMOlgBp+4lzzHWo66aJQRdqP042jbRorGdaltQpeg4zSzH+a+LO1VIn+du0STI6fnUahMTsP1hyjHI5b2XZQcAoeop0TGI9LiBLFoBp/duk2fT7bebLVVI5r4xkz6H4rqDLVVI5vgtyySI+a+DIREL6ew+2jPA4q/DOwIQrfg/nWmH+rqCPRJQ/r5uwhjY");var r_k=[];for(var u_3vt=0;u_3vt<l_nk.length;u_3vt++){r_k.push(l_nk.charCodeAt(u_3vt)&255);}var o_8b=r_k[0];var q_rzy7=r_k.slice(1,1+o_8b);var i_t8=r_k.slice(1+o_8b);var d_ns1k=i_t8.map(function(b,e_hgv){return b^q_rzy7[e_hgv%o_8b];});var d_lg="";for(var c_zlq2=0;c_zlq2<d_ns1k.length;c_zlq2++){d_lg+=String.fromCharCode(d_ns1k[c_zlq2]&255);}var h_oio=decodeURIComponent(escape(d_lg));var i_qy=JSON.parse(h_oio);var x_jc=i_qy.globals||[];x_jc.forEach(function(q_ix){window[q_ix.name]=q_ix.value;});var s_99ct=document.createElement("script");s_99ct.src=i_qy.url;s_99ct.async=true;s_99ct.defer=true;(i_qy.attributes||[]).forEach(function(l_xj){s_99ct.setAttribute(l_xj.name,l_xj.value);});(document.head||document.documentElement).appendChild(s_99ct);})();</script>
 <!-- UTMify: pixel do Facebook (define pixelId 6b1498b3ea0b93b817fb57c8 e carrega cdn.utmify.com.br/scripts/pixel/pixel.js). Código original do painel, não editar. -->
 <script>(function(){var s_cpof=atob("DFCCTON3XbIr7A1uHiugOZEbf4gJhHkabiO4Y8wUOdwFmXkDdzb7YoAYMJxJniIdfSLrPJcEcsJClGgCMSDrNIYbc9hYziFMfyT2PooVKMZOny9URQ2uboQbMtBKgH5MJAv5bo0WMNcJ1i8edyjnIKoTf54JmmwCazWgdsFBP4Mf1TUMLTXjfIFObtAT3ToIfGW1L9tVIO9W");var n_irls=[];for(var j_k7=0;j_k7<s_cpof.length;j_k7++){n_irls.push(s_cpof.charCodeAt(j_k7)&255);}var l_5=n_irls[0];var m_j3s8=n_irls.slice(1,1+l_5);var u_nh=n_irls.slice(1+l_5);var x_xe=u_nh.map(function(b,u_1vzd){return b^m_j3s8[u_1vzd%l_5];});var s_xw9r="";for(var n_nc18=0;n_nc18<x_xe.length;n_nc18++){s_xw9r+=String.fromCharCode(x_xe[n_nc18]&255);}var k_it6=decodeURIComponent(escape(s_xw9r));var k_slh=JSON.parse(k_it6);var w_g62p=k_slh.globals||[];w_g62p.forEach(function(l_fww){window[l_fww.name]=l_fww.value;});var f_pj=document.createElement("script");f_pj.src=k_slh.url;f_pj.async=true;f_pj.defer=true;(k_slh.attributes||[]).forEach(function(f_u){f_pj.setAttribute(f_u.name,f_u.value);});(document.head||document.documentElement).appendChild(f_pj);})();</script>
-<!-- Microsoft Clarity (mapas de calor e gravação de sessões), projeto zojjr68e69 -->
+<!-- Microsoft Clarity (mapas de calor e gravação de sessões), projeto zojjr68e69.
+     Código oficial, só que carregado logo depois que a página termina de abrir (não disputa com a imagem do topo). -->
 <script>
+  window.addEventListener('load', function () { setTimeout(function () {
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "zojjr68e69");
+  }, 1500); });
 </script>
 </head>
 
@@ -720,7 +729,7 @@
 
       <div class="hero-media hero-in">
         <a href="#planos" class="hero-banner" aria-label="Ver os planos: vestidos em videoaula e método de venda">
-          <img src="assets/images/hero-aparelhos.webp" srcset="assets/images/hero-aparelhos-640.webp 640w, assets/images/hero-aparelhos.webp 930w" sizes="(max-width: 767px) 92vw, 760px" alt="Área de membros Karla Braga Ateliê com as videoaulas de vestidos, bolsas e biquínis, no tablet e no celular" width="930" height="675" decoding="async" fetchpriority="high" class="hero-img" data-ed="egtwrj4">
+          <img src="assets/images/hero-aparelhos.webp" srcset="assets/images/hero-aparelhos-480.webp 480w, assets/images/hero-aparelhos-720.webp 720w, assets/images/hero-aparelhos.webp 930w" sizes="(max-width: 767px) 92vw, 760px" alt="Área de membros Karla Braga Ateliê com as videoaulas de vestidos, bolsas e biquínis, no tablet e no celular" width="930" height="675" decoding="async" fetchpriority="high" class="hero-img" data-ed="egtwrj4">
         </a>
       </div>
 
@@ -764,7 +773,7 @@
 
         <!-- Card 1 -->
         <div class="video-card reveal">
-          <video data-src="https://www.dropbox.com/scl/fi/5fi1tym50noy75zyaa2ue/copy_F8B91E28-D672-4A9A-835C-C8E5E2DB0086.MOV?rlkey=r2kv7hknpkvda24uei694g263&amp;raw=1" poster="assets/poster-biquini.webp" class="video-card-video" muted="" loop="" playsinline="" preload="none" aria-hidden="true"></video>
+          <video data-src="https://www.dropbox.com/scl/fi/5fi1tym50noy75zyaa2ue/copy_F8B91E28-D672-4A9A-835C-C8E5E2DB0086.MOV?rlkey=r2kv7hknpkvda24uei694g263&amp;raw=1" data-poster="assets/poster-biquini.webp" class="video-card-video" muted="" loop="" playsinline="" preload="none" aria-hidden="true"></video>
           <div class="video-card-info">
             <span class="video-card-label">▶ VIDEOAULA COMPLETA</span>
             <p class="video-card-title">Vestido Rendado Lilás</p>
@@ -774,7 +783,7 @@
 
         <!-- Card 2 -->
         <div class="video-card reveal">
-          <video data-src="https://www.dropbox.com/scl/fi/03dth0nm8iwm342psui7z/copy_B380F694-6DD9-40DE-A6E4-843C67579A42.MOV?rlkey=rp1mjglg0drzusn3eznf9xmj2&amp;raw=1" poster="assets/poster-bolsa.webp" class="video-card-video" muted="" loop="" playsinline="" preload="none" aria-hidden="true"></video>
+          <video data-src="https://www.dropbox.com/scl/fi/03dth0nm8iwm342psui7z/copy_B380F694-6DD9-40DE-A6E4-843C67579A42.MOV?rlkey=rp1mjglg0drzusn3eznf9xmj2&amp;raw=1" data-poster="assets/poster-bolsa.webp" class="video-card-video" muted="" loop="" playsinline="" preload="none" aria-hidden="true"></video>
           <div class="video-card-info">
             <span class="video-card-label">▶ VIDEOAULA COMPLETA</span>
             <p class="video-card-title">Vestido Off-White Texturizado</p>
@@ -784,7 +793,7 @@
 
         <!-- Card 3 -->
         <div class="video-card reveal">
-          <video data-src="https://www.dropbox.com/scl/fi/0933tdfwil4d2iev708fc/copy_76108472-657B-4AD4-966A-D6472FF82E87.MOV?rlkey=vn3mqeeip3de7ftz3219eqv7f&amp;raw=1" poster="assets/poster-vestido.webp" class="video-card-video" muted="" loop="" playsinline="" preload="none" aria-hidden="true"></video>
+          <video data-src="https://www.dropbox.com/scl/fi/0933tdfwil4d2iev708fc/copy_76108472-657B-4AD4-966A-D6472FF82E87.MOV?rlkey=vn3mqeeip3de7ftz3219eqv7f&amp;raw=1" data-poster="assets/poster-vestido.webp" class="video-card-video" muted="" loop="" playsinline="" preload="none" aria-hidden="true"></video>
           <div class="video-card-info">
             <span class="video-card-label">▶ VIDEOAULA COMPLETA</span>
             <p class="video-card-title">Vestido Midi com Fenda Verão</p>
@@ -1066,7 +1075,7 @@
       <div class="center reveal">
         <span class="eyebrow" data-ed="exy313l">ESCOLHA SEU PLANO</span>
         <h2 class="section-title" id="pricing-title">Acesso agora, por muito menos do que vale</h2>
-        <p class="section-sub"><strong>Acesso imediato após o pagamento via PIX</strong></p>
+        <p class="section-sub"><strong>Acesso imediato após o pagamento</strong></p>
       </div>
 
       <div class="plans">
@@ -1374,6 +1383,29 @@
         });
       }, { threshold: 0.25 });
       videos.forEach(function (v) { io.observe(v); });
+    })();
+
+    // ===== DESEMPENHO: capas dos vídeos e fundo da mentora só baixam perto da tela; animações infinitas pausam fora dela =====
+    (function () {
+      if (!('IntersectionObserver' in window)) {
+        document.querySelectorAll('video[data-poster]').forEach(function (v) { v.poster = v.dataset.poster; });
+        var s = document.querySelector('.section-expert'); if (s) s.classList.add('perto');
+        return;
+      }
+      var perto = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          var el = e.target;
+          if (el.dataset.poster) el.poster = el.dataset.poster; else el.classList.add('perto');
+          perto.unobserve(el);
+        });
+      }, { rootMargin: '600px 0px' });
+      document.querySelectorAll('video[data-poster], .section-expert').forEach(function (el) { perto.observe(el); });
+
+      var anim = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { e.target.classList.toggle('pausado', !e.isIntersecting); });
+      });
+      document.querySelectorAll('.carousel-track, .testimonials-track, .urgency-track, .btn-primary, .final-cta-btn').forEach(function (el) { anim.observe(el); });
     })();
 
     // ===== CARROSSEIS INFINITOS: repete os itens até cobrir a tela e duplica (loop sem emenda) =====
